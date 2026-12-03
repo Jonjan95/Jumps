@@ -3,6 +3,11 @@
 All changes to Jumps, newest first. The addon updates itself through the CurseForge app;
 after an update, type `/reload` in game (or restart the game when the notes say so).
 
+## [1.8.17] - 2026-12-03
+
+- **Level-ups are announced once:** friends who had reached max level long ago could be announced again after playing another character. That no longer happens.
+- **Duel scores are live again:** with many friends online, your opponent could seem to stand still and then catch up all at once, and now and then one of the two never got into the duel. Both fixed - it works best when both players are on this version.
+
 ## [1.8.16] - 2026-11-25
 
 - **Progress restored after a reinstall:** a player whose saved progress was wiped by a fresh Windows install gets it back, as their friends had it saved. Jumps made since the reinstall are kept on top. Challenges done again are free until they're back where they were, since their XP is already in the restored total.

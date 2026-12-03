@@ -1040,7 +1040,12 @@ do
         local now = GetTime()
         sendTokens = math.min(SEND_BURST, sendTokens + (now - sendTokensAt) * SEND_RATE)
         sendTokensAt = now
-        if sendTokens >= 1 and sendQueue[1] then
+        -- 1.8.17: while we're in a duel (from 5 s before it starts) only duel
+        -- messages for the opponent go out; everything else waits.
+        local live = acct and acct.duelLive
+        local hold = live and sendQueue[1] and sendQueue[1].prio > 1 and live.start and live.finish
+            and GetServerTime() >= live.start - 5 and GetServerTime() < live.finish
+        if sendTokens >= 1 and sendQueue[1] and not hold then
             local item = table.remove(sendQueue, 1)
             queuedKeys[item.id] = nil
             sendTokens = sendTokens - 1
@@ -1071,11 +1076,11 @@ do
     local function SendPriority(msg)
         local tag = msg:match("^[^:]+")
         if tag == "R" or tag == "R2" then return 3 end
-        if tag and tag:match("^D[QAGPF]$") then return 1 end
+        if tag and tag:match("^D[QAGPFN]$") then return 1 end
         return 2
     end
 
-    function Enqueue(msg, channel, target, bnet)
+    function Enqueue(msg, channel, target, bnet, prio)
         -- Relayed scores ("R2:<acct>:...") are one message per account.
         local kind = msg:match("^(R2?:[^:]+)") or msg:match("^[^:]+") or msg
         local id = (bnet and "bn" or channel) .. ":" .. tostring(target) .. ":" .. kind
@@ -1087,7 +1092,8 @@ do
             return
         end
         queuedKeys[id] = true
-        local item = { id = id, msg = msg, channel = channel, target = target, bnet = bnet, prio = SendPriority(msg) }
+        local item = { id = id, msg = msg, channel = channel, target = target, bnet = bnet,
+            prio = prio or SendPriority(msg) }
         -- After everything at least as important, before anything less important.
         local pos = #sendQueue + 1
         for i, other in ipairs(sendQueue) do
@@ -1099,36 +1105,37 @@ do
     function QueuedCount() return #sendQueue end
 end
 
-local function SendBNet(gameAccountID, msg)
-    Enqueue(msg, nil, gameAccountID, true)
+local function SendBNet(gameAccountID, msg, prio)
+    Enqueue(msg, nil, gameAccountID, true, prio)
 end
 
-local function SendWhisper(name, msg)
-    Enqueue(msg, "WHISPER", name)
+local function SendWhisper(name, msg, prio)
+    Enqueue(msg, "WHISPER", name, nil, prio)
 end
 
 -- discover = true also contacts friends who haven't shown they use the addon.
 -- skipGuild = true leaves out the guild channel.
-local function Send(msg, discover, skipGuild)
+-- prio: send priority, if not the usual one for this kind of message.
+local function Send(msg, discover, skipGuild, prio)
     for _, channel in ipairs(GetChannels()) do
-        if not (skipGuild and channel == "GUILD") then Enqueue(msg, channel) end
+        if not (skipGuild and channel == "GUILD") then Enqueue(msg, channel, nil, nil, prio) end
     end
     for _, name in ipairs(GetOnlineFriends()) do
         if discover or knownWhisper[WhisperId(name)] then
-            SendWhisper(name, msg)
+            SendWhisper(name, msg, prio)
         end
     end
     local listed = {}
     for _, id in ipairs(GetBNetGameAccounts()) do
         listed[id] = true
-        if discover or knownBNet[id] then SendBNet(id, msg) end
+        if discover or knownBNet[id] then SendBNet(id, msg, prio) end
     end
     -- Battle.net sometimes shows a friend as offline although they're
     -- online (their messages still arrive). Anyone whose addon messaged us
     -- in the last BNET_HEARD_RECENTLY is online: keep sending to them too.
     local now = GetTime()
     for id, heard in pairs(knownBNet) do
-        if not listed[id] and now - heard < BNET_HEARD_RECENTLY then SendBNet(id, msg) end
+        if not listed[id] and now - heard < BNET_HEARD_RECENTLY then SendBNet(id, msg, prio) end
     end
 end
 
@@ -1612,8 +1619,6 @@ local function HandleMessage(msg, key, display, reply, via)
             oldPrestige = sameAccount and sameAccount.prestige
             if sameAccount then previous = sameAccount end
         end
-        -- Character level before this score, if it's the same character.
-        local oldCharLevel = previous and guid and previous.guid == guid and previous.charLevel
         local entry = previous or {}
         entry.total = total
         entry.class = (class and class ~= "") and class or entry.class
@@ -1624,6 +1629,15 @@ local function HandleMessage(msg, key, display, reply, via)
         entry.deaths = tonumber(deaths)           -- nil from versions before 0.7.0
         local lvl = tonumber(charLevel)           -- these three are nil before 0.8.0
         entry.charLevel = (lvl and lvl > 0) and lvl or entry.charLevel
+        -- 1.8.17: the highest level heard from each of their characters, so a
+        -- level-up is announced once. (entry.charLevel can be an alt's: scores
+        -- passed along by others don't say which character they're from.)
+        local oldCharLevel
+        if guid and lvl and lvl > 0 then
+            entry.levels = entry.levels or {}
+            oldCharLevel = entry.levels[guid]
+            entry.levels[guid] = math.max(oldCharLevel or 0, lvl)
+        end
         entry.xp = tonumber(xp)
         entry.challenges = tonumber(challenges)
         entry.jph = tonumber(jph)                 -- nil before 0.9.0 or < 30 min tracked
@@ -1669,7 +1683,8 @@ local function HandleMessage(msg, key, display, reply, via)
             lastReplyTime = GetTime()
             C_Timer.After(1 + math.random() * 9, function() BroadcastScore() end)
         end
-        heardThisSession[who] = true
+        -- (1.8.17: with the way to answer them directly, for duels)
+        heardThisSession[who] = reply or heardThisSession[who] or true
         PruneStalePeers()
         if JumpCounterDB.peers[key] ~= entry then return end   -- itself a leftover copy
         OnPeerScore(key, oldTotal, total, entry.class, oldPrestige, entry.prestige, oldCharLevel)
@@ -2700,26 +2715,40 @@ do
         return name
     end
 
-    local function SendDuel(...)
+    local function DuelMsg(...)
         local parts = { ... }
         for i = 1, select("#", ...) do parts[i] = tostring(parts[i] or "") end
-        Send(table.concat(parts, ":"))
+        return table.concat(parts, ":")
     end
 
     -- Only to the opponent: the way their messages reach us (whisper /
-    -- Battle.net directly, else guild chat). Unknown: everyone.
+    -- Battle.net directly, else guild chat). Before they've answered: the way
+    -- their scores reach us. Unknown: everyone.
     function SendDuelTo(d, ...)
-        local parts = { ... }
-        for i = 1, select("#", ...) do parts[i] = tostring(parts[i] or "") end
-        local msg = table.concat(parts, ":")
+        local msg = DuelMsg(...)
         local route = d.route
         if route and route.reply then
             route.reply(msg)
         elseif route and route.via == "GUILD" and IsInGuild() then
             Enqueue(msg, "GUILD")
         else
-            Send(msg)
+            local oppAcct = d.opp and d.opp.acct
+            local direct = oppAcct and heardThisSession[oppAcct]
+            local guild = false
+            for _, data in pairs(JumpCounterDB.peers) do
+                if oppAcct and data.acct == oppAcct and data.via == "GUILD" then guild = IsInGuild() end
+            end
+            if type(direct) == "function" then direct(msg) end
+            if guild then Enqueue(msg, "GUILD") end
+            if type(direct) ~= "function" and not guild then Send(msg) end
         end
+    end
+
+    -- To everyone, the opponent first. (1.8.17: before, the opponent waited
+    -- in line behind all other friends - about a second for each of them.)
+    local function SendDuel(d, ...)
+        SendDuelTo(d, ...)
+        Send(DuelMsg(...), nil, nil, 2)
     end
 
     -- True when we can't jump right now: on a flight path, in a vehicle or
@@ -2946,8 +2975,9 @@ do
     local function DuelTick()
         local now = GetServerTime()
         local d = duel
-        if d and d.state ~= "on" and now >= d.start then
-            -- The invite was never confirmed.
+        if d and d.state ~= "on" and now >= d.start + (d.state == "accepted" and 8 or 0) then
+            -- The invite was never confirmed. (1.8.17: if we accepted, the "go"
+            -- may just be late - it gets a few seconds, and our jumps count.)
             duel = nil
             if d.manual and d.state == "invited" then
                 -- No answer (versions before 1.8.4 don't say why).
@@ -2960,7 +2990,7 @@ do
         elseif d and d.state == "on" then
             if now >= d.finish and not d.sentFinal then
                 d.sentFinal, d.doneAt = true, now
-                SendDuel("DF", d.id, acct.id, Clean(MyDuelName()), charData.class, d.mine, d.lastAt or "")
+                SendDuel(d, "DF", d.id, acct.id, Clean(MyDuelName()), charData.class, d.mine, d.lastAt or "")
             elseif now < d.finish and d.mine ~= (d.sentCount or 0) and GetTime() - (d.lastProgress or 0) >= 0.95 then
                 -- 1.8.3: about once a second (was every 5 s), and only to the
                 -- opponent, so it stays within the game's message limit.
@@ -3014,7 +3044,7 @@ do
         local start = now + DUEL_LEAD
         duel = { id = acct.id .. now .. (tries or 1), start = start, finish = start + DUEL_LENGTH, state = "invited",
             opp = opp, mine = 0, theirs = 0, manual = manual, tries = tries or 1 }
-        SendDuel("DQ", duel.id, start, acct.id, Clean(MyDuelName()), charData.class,
+        SendDuelTo(duel, "DQ", duel.id, start, acct.id, Clean(MyDuelName()), charData.class,
             opp.acct, manual and "1" or "", DUEL_LENGTH)
         StartDuelTicker()
         return opp
@@ -3039,6 +3069,7 @@ do
             if length < 30 or length > 600 then return end
             if a5 ~= acct.id or a2 == acct.id or not start then return end
             if start - now < 5 or start - now > 60 then return end
+            if duel and duel.id == id then return end       -- the same invite, by another way
             local reason, secs = DeclineReason(now, a2)
             if reason then
                 if a6 == "1" then
@@ -3049,13 +3080,13 @@ do
             duel = { id = id, start = start, finish = start + length, state = "accepted",
                 opp = { acct = a2, name = a3, class = (a4 ~= "" and a4) or nil }, mine = 0, theirs = 0 }
             Learn()
-            SendDuel("DA", id, acct.id)
+            SendDuelTo(duel, "DA", id, acct.id)
             StartDuelTicker()
         elseif tag == "DA" then
             Learn()
             if duel and duel.id == id and duel.state == "invited" and a1 == duel.opp.acct then
                 duel.state = "on"
-                SendDuel("DG", id, duel.start, acct.id, Clean(MyDuelName()), charData.class,
+                SendDuel(duel, "DG", id, duel.start, acct.id, Clean(MyDuelName()), charData.class,
                     duel.opp.acct, Clean(duel.opp.name), duel.opp.class)
                 AnnounceDuelStart()
             end
@@ -3088,6 +3119,10 @@ do
         elseif tag == "DP" then
             if duel and duel.id == id and a1 == duel.opp.acct then
                 Learn()
+                if duel.state == "accepted" then          -- they're jumping: it's on
+                    duel.state = "on"
+                    AnnounceDuelStart()
+                end
                 duel.theirs = math.min(math.max(duel.theirs, tonumber(a2) or 0), DuelMax(duel.finish - duel.start))
                 duel.heard = true
                 UpdateDuelFrame(now)
@@ -3135,7 +3170,7 @@ do
 
     -- Called for every counted jump.
     function DuelOnJump()
-        if duel and duel.state == "on" then
+        if duel and (duel.state == "on" or duel.state == "accepted") then
             local now = GetServerTime()
             if now >= duel.start and now < duel.finish then
                 -- No faster than normal jumping (see DUEL_JUMP_TIME).
