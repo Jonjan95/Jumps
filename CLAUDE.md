@@ -15,26 +15,28 @@ hourly crown and a weekly shared goal. Repo `Jonjan95/Jumps`; players see it as 
 - `Media\`: `.tga` images. `Media.lua`, `Media3.lua` and `Media4.lua` only set load flags.
 - Player-facing text: `README.md` (GitHub), `README.txt` (ships in the zip), `docs\curseforge-description.html`
   (CurseForge page) and `CHANGELOG.md`.
-- `tools\`: tests and image scripts. **Not in git** (it is in `.git/info/exclude`). It exists only in the main
-  checkout at `C:\Users\Jonis\Documents\Dev\Addons\JumpCounter\tools`.
+- `tools\`: the checks (`check.sh`, `sim.lua`, `scenario_*.lua`, recorded jump traces), `perf*.lua` (manual
+  performance runs) and the image scripts (`stars.py`, `icon.py`, `tga.py`). It's `export-ignore`, so it isn't in
+  the zip. `.gitignore` keeps out `pylib\`, `r182.lua`/`v173.lua` (made from tags) and `live_saved.lua`/
+  `saved_copy.lua`, which are real saved variables with players' names and GUIDs. Never commit real saves.
 
 ## How to check a change
-Run from the main checkout:
-
     sh tools/check.sh
 
-It needs `python` (3.14 works) and uses only the bundled `tools\pylib` (lupa with real Lua 5.1 and LuaJIT,
-luaparser, Pillow), so nothing needs installing. It checks the `JumpCounter.lua` next to `tools\`:
+It needs `python` (3.14) and the packages in `tools\pylib`, which is not in git. On this PC the main checkout has
+it, so a worktree can copy it: `cp -r ../../../tools/pylib tools/`. Elsewhere, recreate it (only lupa is needed
+for the checks): `python -m pip install --target tools/pylib lupa==2.8 luaparser==4.2.0 pillow==13.0.0`.
+It also creates `r182.lua` and `v173.lua` from the `v1.8.2` and `v1.7.3` tags. It checks the `JumpCounter.lua`
+next to `tools\`:
 `compile51.py` compiles it (this catches Lua 5.1 limits like 200 locals and 60 upvalues), `loadtest.py` loads it
 against a stub WoW API, and `runsim.py` + `sim.lua` run each scenario in the list in a multi-client simulator.
 The run takes about 25 s.
 Passing: `lua5.1: OK`, `luajit: OK`, `load OK`, then 50 lines of the form `scenario_x: N passed, 0 failed`.
 No line may start with `FAIL`, and no `Traceback` or non-zero `errors:` may appear. `scenario_secret` prints counts
-instead of PASS lines, so its `0 passed, 0 failed` with `errors: 0` is a pass.
-- In a worktree, `tools\` is missing but ignored, because the exclude file is shared. Run
-  `cp -r ../../../tools tools`, then `sh tools/check.sh` checks the worktree's file.
-- A new `tools\scenario_*.lua` only runs once its name is added to the loop in `check.sh`. Tools are never
-  committed, so copy new or changed ones back to the main checkout.
+instead of PASS lines, so its `0 passed, 0 failed` with `errors: 0` is a pass. Without the local saved copies,
+`scenario_savedload: skipped` is expected. In a worktree, copy those two files from the main checkout's `tools\`
+to run it.
+A new `tools\scenario_*.lua` only runs once its name is added to the loop in `check.sh`.
 
 ## Release
 1. Write the change's `## [X.Y.Z] - YYYY-MM-DD` section in `CHANGELOG.md` with the change itself. The workflow

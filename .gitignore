@@ -1,1 +1,11 @@
 *.zip
+
+# tools/ files kept out of git:
+# Python packages for the checks (CLAUDE.md says how to recreate them)
+tools/pylib/
+# 1.8.2 and 1.7.3 copies of the addon, made by check.sh from the git tags
+tools/r182.lua
+tools/v173.lua
+# real saved variables (players' names and GUIDs), local only
+tools/live_saved.lua
+tools/saved_copy.lua

@@ -1,0 +1,716 @@
+started 2026-11-09 17:12:53, v1.8.4, fps 120
+started 2026-11-09 17:12:53, v1.8.4, fps 120
+117234.353 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+117235.037 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+117235.496 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=19.30
+117235.496 COUNTED
+117235.496 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117235.656 key up
+117235.772 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.28
+117235.772 skip: in the air
+117235.881 key up
+117235.972 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.48
+117235.972 skip: in the air
+117236.114 key up
+117236.189 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.69
+117236.189 skip: in the air
+117236.306 key up
+117236.381 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.89
+117236.381 skip: in the air
+117236.422 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+117236.506 key up
+117236.564 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=1.07
+117236.564 COUNTED
+117236.564 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117236.672 key up
+117236.764 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.20
+117236.764 skip: in the air
+117236.847 key up
+117236.956 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.39
+117236.956 skip: in the air
+117237.081 key up
+117237.172 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.61
+117237.172 skip: in the air
+117237.264 key up
+117237.322 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+117237.331 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.77
+117237.331 COUNTED
+117237.331 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117237.422 key up
+117237.497 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.17
+117237.497 skip: in the air
+117237.606 key up
+117237.681 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.35
+117237.681 skip: in the air
+117237.772 key up
+117237.839 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.51
+117237.839 skip: in the air
+117237.949 key up
+117238.024 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.69
+117238.024 skip: in the air
+117238.049 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+117238.133 key up
+117238.199 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.87
+117238.199 COUNTED
+117238.199 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117238.308 key up
+117238.383 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.18
+117238.383 skip: in the air
+117238.491 key up
+117238.549 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+117238.566 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.37
+117238.566 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117238.674 key up
+117238.691 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+117238.741 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.54
+117238.741 COUNTED
+117238.741 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117238.766 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+117238.833 key up
+117238.874 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.13
+117238.874 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117238.916 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+117239.016 key up
+117239.074 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.33
+117239.074 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117239.166 key up
+117239.233 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.49
+117239.233 skip: in the air
+117239.341 key up
+117239.433 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.69
+117239.433 skip: in the air
+117239.524 key up
+117239.574 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+117239.633 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.89
+117239.633 COUNTED
+117239.633 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117239.699 key up
+117239.791 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.16
+117239.791 skip: in the air
+117239.883 key up
+117239.991 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.36
+117239.991 skip: in the air
+117240.066 key up
+117240.166 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.53
+117240.166 skip: in the air
+117240.242 key up
+117240.351 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.72
+117240.351 skip: in the air
+117240.443 key up
+117240.518 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+117240.593 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.96
+117240.593 COUNTED
+117240.593 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117240.718 key up
+117240.793 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.20
+117240.793 skip: in the air
+117240.884 key up
+117240.976 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.38
+117240.976 skip: in the air
+117241.059 key up
+117241.151 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.56
+117241.151 skip: in the air
+117241.276 key up
+117241.351 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.76
+117241.351 skip: in the air
+117241.476 key up
+117241.584 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.99
+117241.584 skip: in the air
+117241.694 key up
+117241.761 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+117241.786 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=1.19
+117241.786 COUNTED
+117241.786 fall=1 swim=0 sub=0 breath=0 fly=0 speed=0
+117241.869 key up
+117241.961 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.17
+117241.961 skip: in the air
+117242.053 key up
+117242.161 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.38
+117242.161 skip: in the air
+117242.236 key up
+117242.319 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.53
+117242.319 skip: in the air
+117242.428 key up
+117242.536 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.75
+117242.536 skip: in the air
+117242.611 key up
+117242.611 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+117242.719 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.93
+117242.719 COUNTED
+117242.719 fall=1 swim=0 sub=0 breath=0 fly=0 speed=0
+117242.728 fall=1 swim=0 sub=0 breath=0 fly=0 speed=2
+117242.819 key up
+117242.894 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.18
+117242.894 skip: in the air
+117243.019 key up
+117243.228 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.51
+117243.228 skip: in the air
+117243.319 key up
+117243.436 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.72
+117243.436 skip: in the air
+117243.511 key up
+117243.586 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+117243.603 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.88
+117243.603 COUNTED
+117243.603 fall=1 swim=0 sub=0 breath=0 fly=0 speed=0
+117243.694 key up
+117243.769 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.17
+117243.769 skip: in the air
+117243.853 key up
+117243.944 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.34
+117243.944 skip: in the air
+117244.069 key up
+117244.386 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.78
+117244.386 skip: in the air
+117244.428 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+117244.461 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+117244.478 key up
+117244.553 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.95
+117244.553 COUNTED
+117244.553 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117244.661 key up
+117244.728 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.18
+117244.728 skip: in the air
+117244.836 key up
+117244.911 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.36
+117244.911 skip: in the air
+117245.019 key up
+117245.094 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.54
+117245.094 skip: in the air
+117245.211 key up
+117245.303 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.75
+117245.303 skip: in the air
+117245.428 key up
+117245.520 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+117245.680 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+117245.696 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=1.14
+117245.696 COUNTED
+117245.696 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117245.788 key up
+117245.896 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.20
+117245.896 skip: in the air
+117246.013 key up
+117246.088 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.39
+117246.088 skip: in the air
+117246.213 key up
+117246.288 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.59
+117246.288 skip: in the air
+117246.396 key up
+117246.480 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.78
+117246.480 skip: in the air
+117246.571 key up
+117246.605 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+117246.663 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.97
+117246.663 COUNTED
+117246.663 fall=1 swim=0 sub=0 breath=0 fly=0 speed=0
+117246.755 key up
+117246.846 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.18
+117246.846 skip: in the air
+117246.930 key up
+117247.005 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.34
+117247.005 skip: in the air
+117247.113 key up
+117247.188 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.53
+117247.188 skip: in the air
+117247.296 key up
+117247.463 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.80
+117247.463 skip: in the air
+117247.488 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+117247.538 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+117247.555 key up
+117247.646 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.98
+117247.646 COUNTED
+117247.646 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117247.738 key up
+117247.813 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.17
+117247.813 skip: in the air
+117247.913 key up
+117247.988 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.34
+117247.988 skip: in the air
+117248.130 key up
+117248.222 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.58
+117248.222 skip: in the air
+117248.338 key up
+117248.447 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.80
+117248.447 skip: in the air
+117248.480 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+117248.538 key up
+117248.647 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=1.00
+117248.647 COUNTED
+117248.647 fall=1 swim=0 sub=0 breath=0 fly=0 speed=0
+117248.722 key up
+117248.805 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.16
+117248.805 skip: in the air
+117248.880 key up
+117248.972 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.33
+117248.972 skip: in the air
+117249.063 key up
+117249.155 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.51
+117249.155 skip: in the air
+117249.222 key up
+117249.313 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.67
+117249.313 skip: in the air
+117249.388 key up
+117249.472 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+117249.497 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.85
+117249.497 COUNTED
+117249.497 fall=1 swim=0 sub=0 breath=0 fly=0 speed=0
+117249.572 key up
+117249.613 fall=1 swim=0 sub=0 breath=0 fly=0 speed=2
+117249.663 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.17
+117249.663 skip: in the air
+117249.747 key up
+117249.838 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.34
+117249.838 skip: in the air
+117249.930 key up
+117250.038 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.54
+117250.038 skip: in the air
+117250.130 key up
+117250.297 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.80
+117250.297 skip: in the air
+117250.363 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+117250.388 key up
+117250.497 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=1.00
+117250.497 COUNTED
+117250.497 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117250.572 key up
+117250.655 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.16
+117250.655 skip: in the air
+117250.747 key up
+117250.838 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.34
+117250.838 skip: in the air
+117250.930 key up
+117251.005 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.51
+117251.005 skip: in the air
+117251.072 key up
+117251.180 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.68
+117251.180 skip: in the air
+117251.272 key up
+117251.363 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.87
+117251.363 skip: in the air
+117251.455 key up
+117251.472 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+117251.538 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=1.04
+117251.538 COUNTED
+117251.538 fall=1 swim=0 sub=0 breath=0 fly=0 speed=0
+117251.613 key up
+117251.705 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.17
+117251.705 skip: in the air
+117251.797 key up
+117251.888 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.35
+117251.888 skip: in the air
+117251.997 key up
+117252.097 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.56
+117252.097 skip: in the air
+117252.222 key up
+117252.272 fall=1 swim=0 sub=0 breath=0 fly=0 speed=2
+117252.330 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.79
+117252.330 skip: in the air
+117252.372 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+117252.522 key up
+117252.613 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=1.07
+117252.613 COUNTED
+117252.613 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117252.672 key up
+117252.797 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.18
+117252.797 skip: in the air
+117252.872 key up
+117252.972 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.36
+117252.972 skip: in the air
+117253.047 key up
+117253.172 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.56
+117253.172 skip: in the air
+117253.255 key up
+117253.363 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.75
+117253.363 skip: in the air
+117253.447 key up
+117253.480 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+117253.538 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.93
+117253.538 COUNTED
+117253.538 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117253.630 key up
+117253.722 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.18
+117253.722 skip: in the air
+117253.813 key up
+117253.913 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.38
+117253.913 skip: in the air
+117253.988 key up
+117254.113 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.57
+117254.113 skip: in the air
+117254.213 key up
+117254.280 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+117254.347 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.81
+117254.347 COUNTED
+117254.347 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117254.447 key up
+117254.538 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.19
+117254.538 skip: in the air
+117254.647 key up
+117254.722 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.38
+117254.722 skip: in the air
+117254.822 key up
+117254.972 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.62
+117254.972 skip: in the air
+117255.080 key up
+117255.172 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.82
+117255.172 skip: in the air
+117255.188 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+117255.240 key up
+117255.348 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=1.00
+117255.348 COUNTED
+117255.348 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117255.415 key up
+117255.523 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.18
+117255.523 skip: in the air
+117255.673 key up
+117255.815 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.47
+117255.815 skip: in the air
+117255.890 key up
+117256.107 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.76
+117256.107 skip: in the air
+117256.198 key up
+117256.290 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+117256.340 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.99
+117256.340 COUNTED
+117256.340 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117256.398 key up
+117256.490 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.15
+117256.490 skip: in the air
+117256.565 key up
+117256.648 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.31
+117256.648 skip: in the air
+117256.740 key up
+117256.832 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.49
+117256.832 skip: in the air
+117256.923 key up
+117257.015 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.68
+117257.015 skip: in the air
+117257.098 key up
+117257.190 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.85
+117257.190 skip: in the air
+117257.240 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+117257.265 key up
+117257.373 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=1.03
+117257.373 COUNTED
+117257.373 fall=1 swim=0 sub=0 breath=0 fly=0 speed=0
+117257.448 key up
+117257.532 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.16
+117257.532 skip: in the air
+117257.623 key up
+117257.748 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.38
+117257.748 skip: in the air
+117257.823 key up
+117257.940 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.57
+117257.940 skip: in the air
+117258.015 key up
+117258.190 fall=1 swim=0 sub=0 breath=0 fly=0 speed=2
+117258.198 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+117258.240 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.87
+117258.240 COUNTED
+117258.240 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117258.315 key up
+117258.423 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.18
+117258.423 skip: in the air
+117258.473 key up
+117258.598 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.36
+117258.598 skip: in the air
+117258.690 key up
+117258.832 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.59
+117258.832 skip: in the air
+117258.915 key up
+117259.007 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+117259.040 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.80
+117259.040 COUNTED
+117259.040 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117259.115 key up
+117259.207 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.17
+117259.207 skip: in the air
+117259.282 key up
+117259.382 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.34
+117259.382 skip: in the air
+117259.457 key up
+117259.582 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.54
+117259.582 skip: in the air
+117259.657 key up
+117259.748 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+117259.798 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.76
+117259.798 COUNTED
+117259.798 fall=1 swim=0 sub=0 breath=0 fly=0 speed=0
+117259.865 key up
+117259.973 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.18
+117259.973 skip: in the air
+117260.032 key up
+117260.157 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.36
+117260.157 skip: in the air
+117260.215 key up
+117260.332 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.53
+117260.332 skip: in the air
+117260.407 key up
+117260.532 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.73
+117260.532 skip: in the air
+117260.607 key up
+117260.623 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+117260.648 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+117260.732 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.93
+117260.732 COUNTED
+117260.732 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117260.782 key up
+117260.890 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.16
+117260.890 skip: in the air
+117260.965 key up
+117261.090 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.36
+117261.090 skip: in the air
+117261.165 key up
+117261.282 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.55
+117261.282 skip: in the air
+117261.373 key up
+117261.482 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.75
+117261.482 skip: in the air
+117261.523 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+117261.557 key up
+117261.665 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.93
+117261.665 COUNTED
+117261.665 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117261.765 key up
+117261.857 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.19
+117261.857 skip: in the air
+117261.932 key up
+117262.435 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.77
+117262.435 skip: in the air
+117262.527 key up
+117262.560 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+117262.619 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.95
+117262.619 COUNTED
+117262.619 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117262.694 key up
+117262.769 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.15
+117262.769 skip: in the air
+117262.885 key up
+117263.378 fall=1 swim=0 sub=0 breath=0 fly=0 speed=0
+117263.488 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.87
+117263.488 skip: in the air
+117263.529 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+117263.646 key up
+117264.067 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=1.45
+117264.067 COUNTED
+117264.067 fall=1 swim=0 sub=0 breath=0 fly=0 speed=0
+117264.292 key up
+117264.822 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+117264.939 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.87
+117264.939 COUNTED
+117264.939 fall=1 swim=0 sub=0 breath=0 fly=0 speed=0
+117265.047 key up
+117265.122 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.18
+117265.122 skip: in the air
+117265.197 key up
+117265.289 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.35
+117265.289 skip: in the air
+117265.356 key up
+117265.464 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.53
+117265.464 skip: in the air
+117265.481 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+117265.522 key up
+117265.631 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.69
+117265.631 COUNTED
+117265.631 fall=1 swim=0 sub=0 breath=0 fly=0 speed=0
+117265.706 key up
+117266.132 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+117266.332 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.70
+117266.332 COUNTED
+117266.332 fall=1 swim=0 sub=0 breath=0 fly=0 speed=0
+117266.507 key up
+117267.333 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+117267.475 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=1.14
+117267.475 COUNTED
+117267.475 fall=1 swim=0 sub=0 breath=0 fly=0 speed=0
+117267.583 key up
+117267.675 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.20
+117267.675 skip: in the air
+117267.767 key up
+117268.458 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+117268.975 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=1.50
+117268.975 COUNTED
+117268.975 fall=1 swim=0 sub=0 breath=0 fly=0 speed=0
+117269.083 key up
+117269.192 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.22
+117269.192 skip: in the air
+117269.250 key up
+117269.342 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.37
+117269.342 skip: in the air
+117269.408 key up
+117269.517 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.54
+117269.517 skip: in the air
+117269.608 key up
+117269.717 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.74
+117269.717 skip: in the air
+117269.775 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+117269.783 key up
+117269.875 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.90
+117269.875 COUNTED
+117269.875 fall=1 swim=0 sub=0 breath=0 fly=0 speed=0
+117269.950 key up
+117270.042 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.17
+117270.042 skip: in the air
+117270.150 key up
+117270.545 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.67
+117270.545 skip: in the air
+117270.636 key up
+117270.678 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+117270.728 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.85
+117270.728 COUNTED
+117270.728 fall=1 swim=0 sub=0 breath=0 fly=0 speed=0
+117270.803 key up
+117270.895 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.17
+117270.895 skip: in the air
+117270.970 key up
+117271.053 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.32
+117271.053 skip: in the air
+117271.128 key up
+117271.236 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.51
+117271.236 skip: in the air
+117271.320 key up
+117271.420 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.69
+117271.420 skip: in the air
+117271.533 key up
+117271.566 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+117271.624 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.90
+117271.624 COUNTED
+117271.624 fall=1 swim=0 sub=0 breath=0 fly=0 speed=0
+117271.741 key up
+117272.459 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.84
+117272.459 skip: in the air
+117272.642 key up
+117273.260 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+117273.377 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=1.75
+117273.377 COUNTED
+117273.377 fall=1 swim=0 sub=0 breath=0 fly=0 speed=0
+117273.485 key up
+117273.594 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.22
+117273.594 skip: in the air
+117273.669 key up
+117274.185 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+117274.810 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=1.43
+117274.810 COUNTED
+117274.810 fall=1 swim=0 sub=0 breath=0 fly=0 speed=0
+117274.961 key up
+117275.003 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.19
+117275.003 skip: in the air
+117275.136 key up
+117275.519 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117275.613 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+117275.988 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+117276.507 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+117276.557 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=1.75
+117276.557 COUNTED
+117276.557 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117276.632 key up
+117276.751 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.19
+117276.751 skip: in the air
+117276.809 key up
+117276.901 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.34
+117276.901 skip: in the air
+117276.988 key up
+117277.063 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.51
+117277.063 skip: in the air
+117277.155 key up
+117277.247 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.69
+117277.247 skip: in the air
+117277.322 key up
+117277.406 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.85
+117277.406 skip: in the air
+117277.498 key up
+117277.590 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.03
+117277.590 skip: in the air
+117277.665 key up
+117277.756 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.20
+117277.756 skip: in the air
+117277.856 key up
+117277.906 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+117277.931 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=1.37
+117277.931 COUNTED
+117277.931 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117278.023 key up
+117278.115 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.18
+117278.115 skip: in the air
+117278.190 key up
+117278.273 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.34
+117278.273 skip: in the air
+117278.348 key up
+117278.456 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.53
+117278.456 skip: in the air
+117278.531 key up
+117278.606 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+117278.623 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.69
+117278.623 COUNTED
+117278.623 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117278.690 key up
+117278.798 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.17
+117278.798 skip: in the air
+117278.873 key up
+117278.981 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.36
+117278.981 skip: in the air
+117279.056 key up
+117279.148 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.52
+117279.148 skip: in the air
+117279.181 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+117279.215 key up
+117279.323 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.70
+117279.323 COUNTED
+117279.323 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117279.398 key up
+117279.498 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+117280.706 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+117280.848 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=1.52
+117280.848 COUNTED
+117280.848 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117280.923 key up
+117281.015 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.17
+117281.015 skip: in the air
+117281.081 key up
+117281.190 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.34
+117281.190 skip: in the air
+117281.265 key up
+117281.356 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.51
+117281.356 skip: in the air
+117281.448 key up
+117281.531 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.68
+117281.531 skip: in the air
+117281.623 key up
+117281.815 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.97
+117281.815 skip: in the air
+117281.873 key up
+117281.873 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+117281.965 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=1.12
+117281.965 COUNTED
+117281.965 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117282.031 key up
+117282.140 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.18
+117282.140 skip: in the air
+117282.215 key up
+117282.306 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.34
+117282.306 skip: in the air
+117282.381 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+117282.390 key up
+117282.490 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.53
+117282.490 COUNTED
+117282.490 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+117282.565 key up
+117282.656 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.17
+117282.656 skip: in the air
+117282.731 key up
+117282.823 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.33
+117282.823 skip: in the air
+117282.923 key up
+117283.173 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+shown
+seconds
+sprint
+session1
+swim
+stats
+swim
+sinceDeath
+2026-11-07
+2026-11-08
+seconds
+seconds

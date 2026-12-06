@@ -1,0 +1,1025 @@
+started 2026-11-09 17:02:20, v1.8.4, fps 107
+116602.037 fall=0 swim=1 sub=1 breath=0 fly=0 speed=0
+116604.847 fall=0 swim=1 sub=1 breath=0 fly=0 speed=5
+116604.930 PRESS grounded=false swimming=true fall=false swimNow=true breath=false sinceCounted=116604.93
+116604.930 COUNTED (water)
+116604.939 fall=1 swim=0 sub=1 breath=0 fly=0 speed=5
+116604.964 fall=1 swim=0 sub=0 breath=0 fly=0 speed=5
+116605.039 key up
+116605.147 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.22
+116605.147 in the air: waiting for landing
+116605.222 key up
+116605.222 air press dropped in the air
+116605.314 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.38
+116605.314 in the air: waiting for landing
+116605.380 key up
+116605.380 air press dropped in the air
+116605.497 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.57
+116605.497 in the air: waiting for landing
+116605.589 key up
+116605.589 air press dropped in the air
+116605.680 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.75
+116605.680 in the air: waiting for landing
+116605.755 key up
+116605.755 air press dropped in the air
+116605.764 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+116605.830 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.90
+116605.830 COUNTED
+116605.830 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+116605.922 key up
+116606.005 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.18
+116606.005 in the air: waiting for landing
+116606.097 key up
+116606.097 air press dropped in the air
+116606.139 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.31
+116606.139 in the air: waiting for landing
+116606.247 key up
+116606.247 air press dropped in the air
+116606.322 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.49
+116606.322 in the air: waiting for landing
+116606.439 key up
+116606.439 air press dropped in the air
+116606.464 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+116606.480 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.65
+116606.480 COUNTED
+116606.480 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+116606.589 key up
+116606.664 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.18
+116606.664 in the air: waiting for landing
+116606.739 key up
+116606.739 air press dropped in the air
+116606.814 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.33
+116606.814 in the air: waiting for landing
+116606.914 key up
+116606.914 air press dropped in the air
+116606.955 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.48
+116606.955 in the air: waiting for landing
+116607.064 key up
+116607.064 air press dropped in the air
+116607.139 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.66
+116607.139 in the air: waiting for landing
+116607.180 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+116607.180 air press: landed, key held
+116607.189 air press: landed, key held
+116607.197 air press: landed, key held
+116607.205 air press: landed, key held
+116607.214 air press: landed, key held
+116607.222 air press: landed, key held
+116607.230 air press: landed, key held
+116607.239 air press: landed, key held
+116607.247 key up
+116607.247 air press dropped on landing (key up)
+116607.305 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.83
+116607.305 COUNTED
+116607.305 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+116607.405 key up
+116607.480 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.17
+116607.480 in the air: waiting for landing
+116607.589 key up
+116607.589 air press dropped in the air
+116607.630 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.32
+116607.630 in the air: waiting for landing
+116607.739 key up
+116607.739 air press dropped in the air
+116607.830 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.52
+116607.830 in the air: waiting for landing
+116607.939 key up
+116607.939 air press dropped in the air
+116608.022 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.72
+116608.022 in the air: waiting for landing
+116608.114 key up
+116608.114 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+116608.114 air press dropped on landing (key up)
+116608.189 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.88
+116608.189 COUNTED
+116608.189 fall=1 swim=0 sub=0 breath=0 fly=0 speed=0
+116608.297 key up
+116608.364 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.18
+116608.364 in the air: waiting for landing
+116608.455 key up
+116608.455 air press dropped in the air
+116608.530 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.34
+116608.530 in the air: waiting for landing
+116608.639 key up
+116608.639 air press dropped in the air
+116608.697 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.51
+116608.697 in the air: waiting for landing
+116608.814 key up
+116608.814 air press dropped in the air
+116608.939 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.75
+116608.939 in the air: waiting for landing
+116609.014 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+116609.014 air press: landed, key held
+116609.022 air press: landed, key held
+116609.030 air press: landed, key held
+116609.039 air press: landed, key held
+116609.047 air press: landed, key held
+116609.055 air press: landed, key held
+116609.064 key up
+116609.064 air press dropped on landing (key up)
+116609.097 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+116609.139 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.95
+116609.139 COUNTED
+116609.139 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+116609.247 key up
+116609.305 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.17
+116609.305 in the air: waiting for landing
+116609.405 key up
+116609.405 air press dropped in the air
+116609.480 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.34
+116609.480 in the air: waiting for landing
+116609.589 key up
+116609.589 air press dropped in the air
+116609.647 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.51
+116609.647 in the air: waiting for landing
+116609.764 key up
+116609.764 air press dropped in the air
+116609.839 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.70
+116609.839 in the air: waiting for landing
+116609.947 key up
+116609.947 air press dropped in the air
+116609.972 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+116610.022 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.88
+116610.022 COUNTED
+116610.022 fall=1 swim=0 sub=0 breath=0 fly=0 speed=0
+116610.114 key up
+116610.189 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.17
+116610.189 in the air: waiting for landing
+116610.289 key up
+116610.289 air press dropped in the air
+116610.364 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.34
+116610.364 in the air: waiting for landing
+116610.472 key up
+116610.472 air press dropped in the air
+116610.547 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.53
+116610.547 in the air: waiting for landing
+116610.655 key up
+116610.655 air press dropped in the air
+116610.680 fall=1 swim=0 sub=0 breath=0 fly=0 speed=2
+116610.739 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.72
+116610.739 in the air: waiting for landing
+116610.847 key up
+116610.847 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+116610.847 air press dropped on landing (key up)
+116610.922 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.90
+116610.922 COUNTED
+116610.922 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+116611.014 key up
+116611.089 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.17
+116611.089 in the air: waiting for landing
+116611.189 key up
+116611.189 air press dropped in the air
+116611.247 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.32
+116611.247 in the air: waiting for landing
+116611.355 key up
+116611.355 air press dropped in the air
+116611.414 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.49
+116611.414 in the air: waiting for landing
+116611.533 key up
+116611.533 air press dropped in the air
+116611.591 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.67
+116611.591 in the air: waiting for landing
+116611.691 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+116611.691 air press: landed, key held
+116611.699 key up
+116611.699 air press dropped on landing (key up)
+116611.774 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.85
+116611.774 COUNTED
+116611.774 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+116611.883 key up
+116611.933 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.16
+116611.933 in the air: waiting for landing
+116612.041 key up
+116612.041 air press dropped in the air
+116612.099 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.32
+116612.099 in the air: waiting for landing
+116612.224 key up
+116612.224 air press dropped in the air
+116612.399 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.62
+116612.399 in the air: waiting for landing
+116612.499 key up
+116612.499 air press dropped in the air
+116612.591 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.82
+116612.591 in the air: waiting for landing
+116612.599 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+116612.599 air press: landed, key held
+116612.608 air press: landed, key held
+116612.616 air press: landed, key held
+116612.624 air press: landed, key held
+116612.633 air press: landed, key held
+116612.641 air press: landed, key held
+116612.649 air press: landed, key held
+116612.658 air press: landed, key held
+116612.666 key up
+116612.666 air press dropped on landing (key up)
+116612.774 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=1.00
+116612.774 COUNTED
+116612.774 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+116612.849 key up
+116612.941 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.17
+116612.941 in the air: waiting for landing
+116613.024 key up
+116613.024 air press dropped in the air
+116613.116 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.34
+116613.116 in the air: waiting for landing
+116613.191 key up
+116613.191 air press dropped in the air
+116613.299 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.52
+116613.299 in the air: waiting for landing
+116613.374 key up
+116613.374 air press dropped in the air
+116613.466 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.69
+116613.466 in the air: waiting for landing
+116613.549 key up
+116613.549 air press dropped in the air
+116613.608 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+116613.658 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.88
+116613.658 COUNTED
+116613.658 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+116613.733 key up
+116613.808 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.15
+116613.808 in the air: waiting for landing
+116613.899 key up
+116613.899 air press dropped in the air
+116613.991 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.33
+116613.991 in the air: waiting for landing
+116614.074 key up
+116614.074 air press dropped in the air
+116614.166 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.51
+116614.166 in the air: waiting for landing
+116614.258 key up
+116614.258 air press dropped in the air
+116614.349 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.69
+116614.349 in the air: waiting for landing
+116614.374 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+116614.374 air press: landed, key held
+116614.383 air press: landed, key held
+116614.391 air press: landed, key held
+116614.399 air press: landed, key held
+116614.408 air press: landed, key held
+116614.416 air press: landed, key held
+116614.424 air press: landed, key held
+116614.433 air press: landed, key held
+116614.441 key up
+116614.441 air press dropped on landing (key up)
+116614.524 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.87
+116614.524 COUNTED
+116614.524 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+116614.616 key up
+116614.708 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.18
+116614.708 in the air: waiting for landing
+116614.783 key up
+116614.783 air press dropped in the air
+116614.902 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.38
+116614.902 in the air: waiting for landing
+116614.977 key up
+116614.977 air press dropped in the air
+116614.994 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+116615.069 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.54
+116615.069 COUNTED
+116615.069 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+116615.161 key up
+116615.252 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.18
+116615.252 in the air: waiting for landing
+116615.336 key up
+116615.336 air press dropped in the air
+116615.411 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.34
+116615.411 in the air: waiting for landing
+116615.519 key up
+116615.519 air press dropped in the air
+116615.611 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.54
+116615.611 in the air: waiting for landing
+116615.702 key up
+116615.702 air press dropped in the air
+116615.794 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.73
+116615.794 in the air: waiting for landing
+116615.877 key up
+116615.877 air press dropped in the air
+116615.986 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.92
+116615.986 in the air: waiting for landing
+116616.061 key up
+116616.061 air press dropped in the air
+116616.152 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.08
+116616.152 in the air: waiting for landing
+116616.211 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+116616.211 air press: landed, key held
+116616.219 air press: landed, key held
+116616.227 air press: landed, key held
+116616.236 air press: landed, key held
+116616.244 key up
+116616.244 air press dropped on landing (key up)
+116616.336 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=1.27
+116616.336 COUNTED
+116616.336 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+116616.452 key up
+116616.527 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.19
+116616.527 in the air: waiting for landing
+116616.636 key up
+116616.636 air press dropped in the air
+116616.711 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.38
+116616.711 in the air: waiting for landing
+116616.802 key up
+116616.802 air press dropped in the air
+116616.902 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.57
+116616.902 in the air: waiting for landing
+116616.994 key up
+116616.994 air press dropped in the air
+116617.086 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.75
+116617.086 in the air: waiting for landing
+116617.177 key up
+116617.177 air press dropped in the air
+116617.269 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.93
+116617.269 in the air: waiting for landing
+116617.386 key up
+116617.386 air press dropped in the air
+116617.527 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.19
+116617.527 in the air: waiting for landing
+116617.619 key up
+116617.619 air press dropped in the air
+116617.902 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.57
+116617.902 in the air: waiting for landing
+116617.961 key up
+116617.961 air press dropped in the air
+116618.011 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+116618.069 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=1.73
+116618.069 COUNTED
+116618.069 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+116618.127 key up
+116618.236 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.17
+116618.236 in the air: waiting for landing
+116618.302 key up
+116618.302 air press dropped in the air
+116618.394 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.32
+116618.394 in the air: waiting for landing
+116618.486 key up
+116618.486 air press dropped in the air
+116618.561 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.49
+116618.561 in the air: waiting for landing
+116618.652 key up
+116618.652 air press dropped in the air
+116618.752 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.68
+116618.752 in the air: waiting for landing
+116618.827 key up
+116618.827 air press dropped in the air
+116618.969 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.90
+116618.969 in the air: waiting for landing
+116619.019 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+116619.019 air press: landed, key held
+116619.027 air press: landed, key held
+116619.036 air press: landed, key held
+116619.044 key up
+116619.044 air press dropped on landing (key up)
+116619.152 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=1.08
+116619.152 COUNTED
+116619.152 fall=1 swim=0 sub=0 breath=0 fly=0 speed=0
+116619.219 key up
+116619.311 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.16
+116619.311 in the air: waiting for landing
+116619.386 key up
+116619.386 air press dropped in the air
+116619.494 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.34
+116619.494 in the air: waiting for landing
+116619.569 key up
+116619.569 air press dropped in the air
+116619.661 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.51
+116619.661 in the air: waiting for landing
+116619.777 key up
+116619.777 air press dropped in the air
+116619.869 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.72
+116619.869 in the air: waiting for landing
+116619.944 key up
+116619.944 air press dropped in the air
+116619.977 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+116620.036 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+116620.052 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.90
+116620.052 COUNTED
+116620.052 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+116620.119 key up
+116620.211 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.16
+116620.211 in the air: waiting for landing
+116620.286 key up
+116620.286 air press dropped in the air
+116620.377 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.33
+116620.377 in the air: waiting for landing
+116620.469 key up
+116620.469 air press dropped in the air
+116620.577 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.53
+116620.577 in the air: waiting for landing
+116620.661 key up
+116620.661 air press dropped in the air
+116620.786 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.73
+116620.786 in the air: waiting for landing
+116620.869 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+116620.869 air press: landed, key held
+116620.877 key up
+116620.877 air press dropped on landing (key up)
+116620.986 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.93
+116620.986 COUNTED
+116620.986 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+116621.053 key up
+116621.144 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.16
+116621.144 in the air: waiting for landing
+116621.236 key up
+116621.236 air press dropped in the air
+116621.328 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.34
+116621.328 in the air: waiting for landing
+116621.419 key up
+116621.419 air press dropped in the air
+116621.511 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.52
+116621.511 in the air: waiting for landing
+116621.644 key up
+116621.644 air press dropped in the air
+116621.736 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.75
+116621.736 in the air: waiting for landing
+116621.828 key up
+116621.828 air press dropped in the air
+116621.878 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+116621.903 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.92
+116621.903 COUNTED
+116621.903 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+116621.986 key up
+116622.078 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.18
+116622.078 in the air: waiting for landing
+116622.169 key up
+116622.169 air press dropped in the air
+116622.278 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.38
+116622.278 in the air: waiting for landing
+116622.403 key up
+116622.403 air press dropped in the air
+116622.736 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.83
+116622.736 in the air: waiting for landing
+116622.803 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+116622.803 air press: landed, key held
+116622.811 key up
+116622.811 air press dropped on landing (key up)
+116622.911 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=1.01
+116622.911 COUNTED
+116622.911 fall=1 swim=0 sub=0 breath=0 fly=0 speed=0
+116622.969 key up
+116623.078 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.17
+116623.078 in the air: waiting for landing
+116623.153 key up
+116623.153 air press dropped in the air
+116623.261 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.35
+116623.261 in the air: waiting for landing
+116623.353 key up
+116623.353 air press dropped in the air
+116623.453 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.54
+116623.453 in the air: waiting for landing
+116623.528 key up
+116623.528 air press dropped in the air
+116623.653 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.74
+116623.653 in the air: waiting for landing
+116623.728 key up
+116623.728 air press dropped in the air
+116623.744 fall=0 swim=0 sub=0 breath=0 fly=0 speed=0
+116623.811 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.90
+116623.811 COUNTED
+116623.811 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+116623.903 key up
+116624.011 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.20
+116624.011 in the air: waiting for landing
+116624.086 key up
+116624.086 air press dropped in the air
+116624.211 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.40
+116624.211 in the air: waiting for landing
+116624.278 key up
+116624.278 air press dropped in the air
+116624.386 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.57
+116624.386 in the air: waiting for landing
+116624.511 key up
+116624.511 air press dropped in the air
+116624.578 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+116624.603 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.79
+116624.603 COUNTED
+116624.603 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+116624.711 key up
+116624.794 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.19
+116624.794 in the air: waiting for landing
+116624.903 key up
+116624.903 air press dropped in the air
+116624.978 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.38
+116624.978 in the air: waiting for landing
+116625.103 key up
+116625.103 air press dropped in the air
+116625.178 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.57
+116625.178 in the air: waiting for landing
+116625.294 key up
+116625.294 air press dropped in the air
+116625.386 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.78
+116625.386 in the air: waiting for landing
+116625.478 key up
+116625.478 air press dropped in the air
+116625.586 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.98
+116625.586 in the air: waiting for landing
+116625.653 fall=1 swim=0 sub=1 breath=0 fly=0 speed=8
+116625.661 fall=1 swim=0 sub=1 breath=0 fly=0 speed=5
+116625.669 fall=1 swim=0 sub=0 breath=0 fly=0 speed=5
+116625.678 key up
+116625.678 air press dropped in the air
+116625.761 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.16
+116625.761 in the air: waiting for landing
+116625.869 key up
+116625.869 air press dropped in the air
+116625.961 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.36
+116625.961 in the air: waiting for landing
+116626.053 key up
+116626.053 air press dropped in the air
+116626.136 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.53
+116626.136 in the air: waiting for landing
+116626.244 key up
+116626.244 air press dropped in the air
+116626.336 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.73
+116626.336 in the air: waiting for landing
+116626.411 key up
+116626.411 air press dropped in the air
+116626.519 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.92
+116626.519 in the air: waiting for landing
+116626.586 key up
+116626.586 air press dropped in the air
+116626.611 fall=1 swim=0 sub=1 breath=0 fly=0 speed=5
+116626.619 fall=0 swim=1 sub=1 breath=0 fly=0 speed=5
+116626.678 PRESS grounded=false swimming=true fall=false swimNow=true breath=false sinceCounted=2.07
+116626.678 COUNTED (water)
+116626.686 fall=1 swim=0 sub=1 breath=0 fly=0 speed=5
+116626.694 fall=1 swim=0 sub=0 breath=0 fly=0 speed=5
+116626.786 key up
+116626.861 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.18
+116626.861 in the air: waiting for landing
+116626.969 key up
+116626.969 air press dropped in the air
+116627.053 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.38
+116627.053 in the air: waiting for landing
+116627.144 key up
+116627.144 air press dropped in the air
+116627.253 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.57
+116627.253 in the air: waiting for landing
+116627.344 key up
+116627.344 air press dropped in the air
+116627.436 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.76
+116627.436 in the air: waiting for landing
+116627.511 key up
+116627.511 air press dropped in the air
+116627.611 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.93
+116627.611 in the air: waiting for landing
+116627.628 fall=1 swim=0 sub=1 breath=0 fly=0 speed=5
+116627.644 fall=1 swim=0 sub=0 breath=0 fly=0 speed=5
+116627.686 key up
+116627.686 air press dropped in the air
+116627.778 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.10
+116627.778 in the air: waiting for landing
+116627.869 key up
+116627.869 air press dropped in the air
+116627.961 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.28
+116627.961 in the air: waiting for landing
+116628.044 key up
+116628.044 air press dropped in the air
+116628.136 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.46
+116628.136 in the air: waiting for landing
+116628.228 key up
+116628.228 air press dropped in the air
+116628.319 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.64
+116628.319 in the air: waiting for landing
+116628.394 key up
+116628.394 air press dropped in the air
+116628.494 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.82
+116628.494 in the air: waiting for landing
+116628.553 key up
+116628.553 air press dropped in the air
+116628.586 fall=1 swim=0 sub=1 breath=0 fly=0 speed=5
+116628.594 fall=0 swim=1 sub=1 breath=0 fly=0 speed=5
+116628.661 PRESS grounded=false swimming=true fall=false swimNow=true breath=false sinceCounted=1.98
+116628.661 COUNTED (water)
+116628.661 fall=1 swim=0 sub=1 breath=0 fly=0 speed=5
+116628.669 fall=1 swim=0 sub=0 breath=0 fly=0 speed=5
+116628.736 key up
+116628.844 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.18
+116628.844 in the air: waiting for landing
+116628.911 key up
+116628.911 air press dropped in the air
+116629.019 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.36
+116629.019 in the air: waiting for landing
+116629.094 key up
+116629.094 air press dropped in the air
+116629.203 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.54
+116629.203 in the air: waiting for landing
+116629.278 key up
+116629.278 air press dropped in the air
+116629.386 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.72
+116629.386 in the air: waiting for landing
+116629.453 key up
+116629.453 air press dropped in the air
+116629.544 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.88
+116629.544 in the air: waiting for landing
+116629.603 fall=1 swim=0 sub=1 breath=0 fly=0 speed=5
+116629.619 fall=1 swim=0 sub=0 breath=0 fly=0 speed=5
+116629.636 key up
+116629.636 air press dropped in the air
+116629.728 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.07
+116629.728 in the air: waiting for landing
+116629.803 key up
+116629.803 air press dropped in the air
+116629.886 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.22
+116629.886 in the air: waiting for landing
+116629.994 key up
+116629.994 air press dropped in the air
+116630.069 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.41
+116630.069 in the air: waiting for landing
+116630.161 key up
+116630.161 air press dropped in the air
+116630.269 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.61
+116630.269 in the air: waiting for landing
+116630.319 key up
+116630.319 air press dropped in the air
+116630.444 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.78
+116630.444 in the air: waiting for landing
+116630.503 key up
+116630.503 air press dropped in the air
+116630.561 fall=1 swim=0 sub=1 breath=0 fly=0 speed=5
+116630.569 fall=0 swim=1 sub=1 breath=0 fly=0 speed=5
+116630.594 PRESS grounded=false swimming=true fall=false swimNow=true breath=false sinceCounted=1.93
+116630.594 COUNTED (water)
+116630.594 fall=1 swim=0 sub=1 breath=0 fly=0 speed=5
+116630.603 fall=1 swim=0 sub=0 breath=0 fly=0 speed=5
+116630.686 key up
+116630.778 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.18
+116630.778 in the air: waiting for landing
+116630.844 key up
+116630.844 air press dropped in the air
+116630.936 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.34
+116630.936 in the air: waiting for landing
+116631.028 key up
+116631.028 air press dropped in the air
+116631.136 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.54
+116631.136 in the air: waiting for landing
+116631.211 key up
+116631.211 air press dropped in the air
+116631.294 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.70
+116631.294 in the air: waiting for landing
+116631.403 key up
+116631.403 air press dropped in the air
+116631.478 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.88
+116631.478 in the air: waiting for landing
+116631.536 fall=1 swim=0 sub=1 breath=0 fly=0 speed=5
+116631.553 fall=1 swim=0 sub=0 breath=0 fly=0 speed=5
+116631.569 key up
+116631.569 air press dropped in the air
+116631.661 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.07
+116631.661 in the air: waiting for landing
+116631.744 key up
+116631.744 air press dropped in the air
+116631.836 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.24
+116631.836 in the air: waiting for landing
+116631.911 key up
+116631.911 air press dropped in the air
+116632.036 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.44
+116632.036 in the air: waiting for landing
+116632.094 key up
+116632.094 air press dropped in the air
+116632.211 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.62
+116632.211 in the air: waiting for landing
+116632.286 key up
+116632.286 air press dropped in the air
+116632.394 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.80
+116632.394 in the air: waiting for landing
+116632.469 key up
+116632.469 air press dropped in the air
+116632.494 fall=1 swim=0 sub=1 breath=0 fly=0 speed=5
+116632.503 fall=0 swim=1 sub=1 breath=0 fly=0 speed=5
+116632.561 PRESS grounded=false swimming=true fall=false swimNow=true breath=false sinceCounted=1.97
+116632.561 COUNTED (water)
+116632.561 fall=1 swim=0 sub=1 breath=0 fly=0 speed=5
+116632.569 fall=1 swim=0 sub=0 breath=0 fly=0 speed=5
+116632.636 key up
+116632.719 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.16
+116632.719 in the air: waiting for landing
+116632.828 key up
+116632.828 air press dropped in the air
+116632.903 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.34
+116632.903 in the air: waiting for landing
+116632.994 key up
+116632.994 air press dropped in the air
+116633.079 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.52
+116633.079 in the air: waiting for landing
+116633.171 key up
+116633.171 air press dropped in the air
+116633.296 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.74
+116633.296 in the air: waiting for landing
+116633.354 key up
+116633.354 air press dropped in the air
+116633.462 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.90
+116633.462 in the air: waiting for landing
+116633.504 fall=1 swim=0 sub=1 breath=0 fly=0 speed=5
+116633.513 fall=1 swim=0 sub=1 breath=0 fly=0 speed=0
+116633.521 fall=1 swim=0 sub=0 breath=0 fly=0 speed=0
+116633.530 key up
+116633.530 air press dropped in the air
+116633.622 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.06
+116633.622 in the air: waiting for landing
+116633.713 key up
+116633.713 air press dropped in the air
+116633.805 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.24
+116633.805 in the air: waiting for landing
+116633.888 key up
+116633.888 air press dropped in the air
+116633.963 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.40
+116633.963 in the air: waiting for landing
+116634.072 key up
+116634.072 air press dropped in the air
+116634.146 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.59
+116634.146 in the air: waiting for landing
+116634.238 key up
+116634.238 air press dropped in the air
+116634.330 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.77
+116634.330 in the air: waiting for landing
+116634.413 key up
+116634.413 air press dropped in the air
+116634.463 fall=1 swim=0 sub=1 breath=0 fly=0 speed=0
+116634.472 fall=0 swim=1 sub=1 breath=0 fly=0 speed=0
+116634.505 PRESS grounded=false swimming=true fall=false swimNow=true breath=false sinceCounted=1.94
+116634.505 COUNTED (water)
+116634.505 fall=1 swim=0 sub=1 breath=0 fly=0 speed=0
+116634.513 fall=1 swim=0 sub=0 breath=0 fly=0 speed=0
+116634.580 key up
+116634.671 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.17
+116634.671 in the air: waiting for landing
+116634.746 key up
+116634.746 air press dropped in the air
+116634.838 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.33
+116634.838 in the air: waiting for landing
+116634.921 key up
+116634.921 air press dropped in the air
+116635.180 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.68
+116635.180 in the air: waiting for landing
+116635.288 key up
+116635.288 air press dropped in the air
+116635.363 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.86
+116635.363 in the air: waiting for landing
+116635.446 fall=1 swim=0 sub=1 breath=0 fly=0 speed=0
+116635.463 fall=1 swim=0 sub=0 breath=0 fly=0 speed=0
+116635.480 key up
+116635.480 air press dropped in the air
+116635.721 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.22
+116635.721 in the air: waiting for landing
+116635.863 key up
+116635.863 air press dropped in the air
+116635.930 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.43
+116635.930 in the air: waiting for landing
+116636.038 key up
+116636.038 air press dropped in the air
+116636.155 fall=1 swim=0 sub=0 breath=0 fly=0 speed=2
+116636.255 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.75
+116636.255 in the air: waiting for landing
+116636.346 key up
+116636.346 air press dropped in the air
+116636.405 fall=1 swim=0 sub=1 breath=0 fly=0 speed=2
+116636.413 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.91
+116636.413 in the air: waiting for landing
+116636.413 fall=1 swim=0 sub=1 breath=0 fly=0 speed=5
+116636.421 fall=1 swim=0 sub=0 breath=0 fly=0 speed=5
+116636.505 key up
+116636.505 air press dropped in the air
+116636.581 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=2.08
+116636.581 in the air: waiting for landing
+116636.673 key up
+116636.673 air press dropped in the air
+116636.748 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=2.24
+116636.748 in the air: waiting for landing
+116636.848 key up
+116636.848 air press dropped in the air
+116636.923 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=2.42
+116636.923 in the air: waiting for landing
+116637.014 key up
+116637.014 air press dropped in the air
+116637.089 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=2.58
+116637.089 in the air: waiting for landing
+116637.198 key up
+116637.198 air press dropped in the air
+116637.256 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=2.75
+116637.256 in the air: waiting for landing
+116637.339 key up
+116637.339 air press dropped in the air
+116637.356 fall=1 swim=0 sub=1 breath=0 fly=0 speed=5
+116637.364 fall=0 swim=1 sub=1 breath=0 fly=0 speed=5
+116637.414 PRESS grounded=false swimming=true fall=false swimNow=true breath=false sinceCounted=2.91
+116637.414 COUNTED (water)
+116637.414 fall=1 swim=0 sub=1 breath=0 fly=0 speed=5
+116637.423 fall=1 swim=0 sub=0 breath=0 fly=0 speed=5
+116637.506 key up
+116637.598 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.18
+116637.598 in the air: waiting for landing
+116637.689 key up
+116637.689 air press dropped in the air
+116637.756 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.34
+116637.756 in the air: waiting for landing
+116637.848 key up
+116637.848 air press dropped in the air
+116637.973 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.56
+116637.973 in the air: waiting for landing
+116638.048 key up
+116638.048 air press dropped in the air
+116638.139 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.72
+116638.139 in the air: waiting for landing
+116638.223 key up
+116638.223 air press dropped in the air
+116638.314 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.90
+116638.314 in the air: waiting for landing
+116638.364 fall=1 swim=0 sub=1 breath=0 fly=0 speed=5
+116638.381 fall=1 swim=0 sub=0 breath=0 fly=0 speed=5
+116638.406 key up
+116638.406 air press dropped in the air
+116638.481 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.07
+116638.481 in the air: waiting for landing
+116638.589 key up
+116638.589 air press dropped in the air
+116638.656 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.24
+116638.656 in the air: waiting for landing
+116638.748 key up
+116638.748 air press dropped in the air
+116638.823 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.41
+116638.823 in the air: waiting for landing
+116638.931 key up
+116638.931 air press dropped in the air
+116639.006 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.59
+116639.006 in the air: waiting for landing
+116639.106 key up
+116639.106 air press dropped in the air
+116639.181 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=1.77
+116639.181 in the air: waiting for landing
+116639.273 key up
+116639.273 air press dropped in the air
+116639.314 fall=1 swim=0 sub=1 breath=0 fly=0 speed=5
+116639.323 fall=0 swim=1 sub=1 breath=0 fly=0 speed=5
+116639.348 PRESS grounded=false swimming=true fall=false swimNow=true breath=false sinceCounted=1.93
+116639.348 COUNTED (water)
+116639.348 fall=1 swim=0 sub=1 breath=0 fly=0 speed=5
+116639.356 fall=1 swim=0 sub=0 breath=0 fly=0 speed=5
+116639.456 key up
+116639.514 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.17
+116639.514 in the air: waiting for landing
+116639.639 key up
+116639.639 air press dropped in the air
+116639.689 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.34
+116639.689 in the air: waiting for landing
+116639.798 key up
+116639.798 air press dropped in the air
+116639.873 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.53
+116639.873 in the air: waiting for landing
+116639.981 key up
+116639.981 air press dropped in the air
+116640.056 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.71
+116640.056 in the air: waiting for landing
+116640.164 key up
+116640.164 air press dropped in the air
+116640.231 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.88
+116640.231 in the air: waiting for landing
+116640.289 fall=1 swim=0 sub=1 breath=0 fly=0 speed=5
+116640.298 fall=0 swim=1 sub=1 breath=0 fly=0 speed=5
+116640.298 air press: landed, key held
+116640.306 fall=1 swim=0 sub=1 breath=0 fly=0 speed=5
+116640.306 air press: takeoff
+116640.306 COUNTED (water)
+116640.314 fall=1 swim=0 sub=0 breath=0 fly=0 speed=5
+116640.339 key up
+116640.398 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.09
+116640.398 in the air: waiting for landing
+116640.506 key up
+116640.506 air press dropped in the air
+116640.581 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.28
+116640.581 in the air: waiting for landing
+116640.681 key up
+116640.681 air press dropped in the air
+116640.756 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.45
+116640.756 in the air: waiting for landing
+116640.864 key up
+116640.864 air press dropped in the air
+116640.939 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.63
+116640.939 in the air: waiting for landing
+116641.048 key up
+116641.048 air press dropped in the air
+116641.114 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.81
+116641.114 in the air: waiting for landing
+116641.198 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+116641.198 air press: landed, key held
+116641.206 air press: landed, key held
+116641.214 air press: landed, key held
+116641.223 key up
+116641.223 air press dropped on landing (key up)
+116641.281 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.98
+116641.281 COUNTED
+116641.281 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+116641.389 key up
+116641.481 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.20
+116641.481 in the air: waiting for landing
+116641.589 key up
+116641.589 air press dropped in the air
+116641.656 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.38
+116641.656 in the air: waiting for landing
+116641.764 key up
+116641.764 air press dropped in the air
+116641.839 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.56
+116641.839 in the air: waiting for landing
+116641.964 key up
+116641.964 air press dropped in the air
+116642.022 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.74
+116642.022 in the air: waiting for landing
+116642.047 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+116642.047 air press: landed, key held
+116642.056 air press: landed, key held
+116642.064 air press: landed, key held
+116642.072 air press: landed, key held
+116642.081 air press: landed, key held
+116642.089 air press: landed, key held
+116642.097 air press: landed, key held
+116642.106 air press: landed, key held
+116642.114 air press: landed, key held
+116642.122 key up
+116642.122 air press dropped on landing (key up)
+116642.214 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.93
+116642.214 COUNTED
+116642.214 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+116642.306 key up
+116642.397 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.18
+116642.397 in the air: waiting for landing
+116642.489 key up
+116642.489 air press dropped in the air
+116642.575 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.36
+116642.575 in the air: waiting for landing
+116642.650 key up
+116642.650 air press dropped in the air
+116642.759 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.54
+116642.759 in the air: waiting for landing
+116642.850 key up
+116642.850 air press dropped in the air
+116642.925 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.71
+116642.925 in the air: waiting for landing
+116642.975 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+116642.975 air press: landed, key held
+116642.984 air press: landed, key held
+116642.992 air press: landed, key held
+116643.000 air press: landed, key held
+116643.009 air press: landed, key held
+116643.017 air press: landed, key held
+116643.025 air press: landed, key held
+116643.034 air press: landed, key held
+116643.042 key up
+116643.042 air press dropped on landing (key up)
+116643.100 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.89
+116643.100 COUNTED
+116643.100 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+116643.209 key up
+116643.284 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.18
+116643.284 in the air: waiting for landing
+116643.409 key up
+116643.409 air press dropped in the air
+116643.850 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.75
+116643.850 in the air: waiting for landing
+116643.859 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+116643.859 air press: landed, key held
+116643.867 air press: landed, key held
+116643.875 air press: landed, key held
+116643.884 air press: landed, key held
+116643.892 air press: landed, key held
+116643.900 air press: landed, key held
+116643.909 air press: landed, key held
+116643.917 air press: landed, key held
+116643.925 air press: landed, key held
+116643.934 air press: landed, key held
+116643.942 key up
+116643.942 air press dropped on landing (key up)
+116644.017 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.92
+116644.017 COUNTED
+116644.017 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+116644.100 key up
+116644.192 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.17
+116644.192 in the air: waiting for landing
+116644.300 key up
+116644.300 air press dropped in the air
+116644.425 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.41
+116644.425 in the air: waiting for landing
+116644.525 key up
+116644.525 air press dropped in the air
+116644.617 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.60
+116644.617 in the air: waiting for landing
+116644.700 key up
+116644.700 air press dropped in the air
+116644.792 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.77
+116644.792 in the air: waiting for landing
+116644.809 fall=0 swim=0 sub=0 breath=0 fly=0 speed=8
+116644.809 air press: landed, key held
+116644.817 air press: landed, key held
+116644.825 air press: landed, key held
+116644.834 air press: landed, key held
+116644.842 air press: landed, key held
+116644.850 air press: landed, key held
+116644.859 air press: landed, key held
+116644.867 key up
+116644.867 air press dropped on landing (key up)
+116644.959 PRESS grounded=true swimming=false fall=false swimNow=false breath=false sinceCounted=0.94
+116644.959 COUNTED
+116644.959 fall=1 swim=0 sub=0 breath=0 fly=0 speed=8
+116645.017 key up
+116645.101 PRESS grounded=false swimming=false fall=true swimNow=false breath=false sinceCounted=0.14
+116645.101 in the air: waiting for landing
+116645.193 key up
+116645.193 air press dropped in the air
