@@ -42,8 +42,9 @@ A new `tools\scenario_*.lua` only runs once its name is added to the loop in `ch
 `python tools/replay/build.py` runs the duel stories in `tools\replay\stories\` in the simulator with
 `Sim.record = true` (the real `JumpCounter.lua`), and writes stills (PNG), animations (GIF, WebP) and a standalone
 player page to `docs\media\replay\`. It needs `tools\pylib`, Node and Microsoft Edge, and takes about 3 minutes;
-`build.py duel --stills` is quicker. `player.html` draws only the addon's own `Media\` images: Blizzard art the
-windows use in the game is replaced by plain lines and colours. Spec: `docs\specs\sim-replay.md`.
+`build.py duel --stills` is quicker. `player.html` is a test-harness view: each client's windows drawn as a
+diagram of their frames, plus the addon messages between the clients (record mode logs them in `Sim.messages`).
+Only the addon's own `Media\` images are drawn. Spec: `docs\specs\sim-replay.md`.
 `scenario_replay` checks that record mode changes nothing.
 
 ## Release

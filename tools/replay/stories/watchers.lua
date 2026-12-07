@@ -12,9 +12,9 @@ R.Start({ A, B, W })
 W.env.JumpCounterDB.settings.duels = false
 R.Watch(A) R.Watch(B) R.Watch(W)
 A:Slash("duel")
-Sim.Advance(11, 0.1)
+R.Play(11, 0.5)                            -- invite, accept, go; the countdown runs
 local ja = R.Jumper(A, 4.2, 1.05, 34)
 local jb = R.Jumper(B, 4.5, 1.3, 34)
 local jw = R.Jumper(W, 2.0, 2.6, 40)      -- Hollis hops about on his own
 R.Play(46, 0.25, function(t) ja(t) jb(t) jw(t) end)
-return R.Result({ id = "watchers", title = "Three players: two duel, one watches", screens = "side" })
+return R.Result({ id = "watchers", title = "Three players: two duel, one watches", screens = "side", clients = #Sim.clients })

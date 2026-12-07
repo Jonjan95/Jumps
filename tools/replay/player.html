@@ -5,60 +5,75 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jumps simulator replay</title>
 <!--
-  Draws the snapshots that tools/replay/build.py records in the simulator:
-  the addon's own windows, as the real JumpCounter.lua laid them out.
-  Only the addon's own images (Media\*.tga) are drawn as images. Blizzard
-  art the windows use in the game (tooltip border, status bar texture,
-  icons) is replaced by plain lines and colours, and never loaded.
-  ?story=<id>&t=<sim time>&capture=1 shows one still for a screenshot.
+  A test-harness view of the snapshots tools/replay/build.py records in the
+  simulator: every client runs the real JumpCounter.lua. The addon's windows
+  are drawn as a diagram of their frames (their real texts, numbers, sizes
+  and anchors), next to the addon messages the clients send each other.
+  Only the addon's own images (Media\*.tga) are drawn; no game art.
+  ?story=<id> picks a story; ?capture=1 is for tools/replay/capture.mjs.
 -->
 <style>
-@font-face { font-family: "Philosopher"; src: url("fonts/Philosopher-Regular.ttf") format("truetype"); }
 :root {
-  --bg: #0b0a09; --panel: #15120f; --ink: #e9e2d0; --muted: #9a917f; --line: #3a3127; --accent: #d9b45a;
+  --bg: #0d1117; --card: #121821; --line: #263040; --wire: #3a4658; --ink: #d7dde6; --muted: #7d8899;
+  --dim: #4e5869; --accent: #e3b341; --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+  --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
-body.capture { overflow: hidden; }
-main { max-width: 1100px; margin: 0 auto; padding: 16px; }
-header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 12px; }
-header h1 { font: 20px "Philosopher", serif; margin: 0; color: var(--accent); }
-header select, header button { background: var(--panel); color: var(--ink); border: 1px solid var(--line);
+html, body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.4 var(--sans); }
+main { max-width: 1200px; margin: 0 auto; padding: 16px; }
+header.controls { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 12px; }
+header.controls h1 { font: 600 16px var(--sans); margin: 0 8px 0 0; }
+header.controls select, header.controls button { background: var(--card); color: var(--ink); border: 1px solid var(--line);
   border-radius: 6px; padding: 6px 10px; font: inherit; cursor: pointer; }
 .bar { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
 .bar input[type=range] { flex: 1; accent-color: var(--accent); }
-.bar .clock { font-variant-numeric: tabular-nums; color: var(--muted); min-width: 7ch; text-align: right; }
-.wrap { overflow-x: auto; border-radius: 10px; }
-.note { color: var(--muted); font-size: 13px; margin-top: 10px; }
+.bar .clock { font: 13px var(--mono); color: var(--muted); min-width: 8ch; text-align: right; }
+.wrap { overflow-x: auto; }
+.note { color: var(--muted); font-size: 13px; }
 
-/* The stage: the screens, in UI units, scaled to pixels. */
-.stage { position: relative; overflow: hidden; transform-origin: 0 0;
-  background: radial-gradient(ellipse at 50% 30%, #2a2620 0%, #14120f 60%, #0b0a09 100%); }
-.capture .stage { border-radius: 0; }
-.screen { position: absolute; }
-.screen .who { position: absolute; left: 0; right: 0; top: 0; text-align: center; font: 11px "Philosopher", serif;
-  color: #b9ae96; letter-spacing: .04em; }
+/* The stage, in UI units (1 unit = 1 game UI pixel), scaled. */
+.stage { position: relative; overflow: hidden; transform-origin: 0 0; background-color: var(--bg);
+  background-image: radial-gradient(#1c2430 0.6px, transparent 0.6px); background-size: 10px 10px; }
+.top { position: absolute; left: 0; right: 0; top: 0; height: 30px; display: flex; align-items: center;
+  justify-content: space-between; gap: 10px; padding: 0 12px; border-bottom: 1px solid var(--line);
+  background: rgba(13, 17, 23, .85); font: 8.5px var(--mono); color: var(--muted); white-space: nowrap; }
+.top b { color: var(--ink); font-weight: 600; }
+.top .t { font: 600 13px var(--mono); color: var(--accent); }
+.card { position: absolute; border: 1px solid var(--line); border-radius: 6px; background: rgba(18, 24, 33, .92); }
+.card.sending { border-color: #4d6a8f; box-shadow: 0 0 0 1px rgba(77, 106, 143, .35); }
+.card .head { position: absolute; left: 8px; right: 8px; top: 5px; font: 8px var(--mono); color: var(--muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card .head b { font: 600 9.5px var(--sans); }
+.tag { position: absolute; font: 6.5px var(--mono); color: var(--dim); white-space: nowrap; }
 .ui { position: absolute; }
 .region { position: absolute; }
-.fs { position: absolute; white-space: pre; font-family: "Philosopher", serif; line-height: 1;
-  text-shadow: 1px 1px 0 #000; }
-.fs img, .chat img, .notice img { vertical-align: -0.15em; }
-.backdrop-bg { position: absolute; inset: 3px; border-radius: 3px; }
-.backdrop-edge { position: absolute; inset: 1px; border-radius: 4px; border: 1.5px solid; }
-.chat { position: absolute; font: 11.5px/1.3 "Arial Narrow", Arial, sans-serif; color: #fff;
-  text-shadow: 1px 1px 0 #000; background: rgba(0, 0, 0, .28); border-radius: 4px; padding: 4px 6px;
-  overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
-.chat div { overflow-wrap: anywhere; }
-.notice { position: absolute; left: 0; right: 0; text-align: center; font: 13px/1.15 "Philosopher", serif;
-  text-shadow: 1px 1px 0 #000, 0 0 3px #000; padding: 0 6px; }
-.label { position: absolute; right: 8px; bottom: 5px; font: 9px "Philosopher", serif; letter-spacing: .08em;
-  color: rgba(233, 226, 208, .45); text-transform: uppercase; }
-.caption { position: absolute; left: 10px; bottom: 5px; font: 9px "Philosopher", serif; color: rgba(233, 226, 208, .45); }
+.fs { position: absolute; white-space: pre; font-family: var(--sans); line-height: 1; }
+.fs img, .chat img { vertical-align: -0.15em; }
+.chat { position: absolute; left: 8px; right: 8px; font: 7.5px/1.35 var(--sans); color: #c9d1d9; }
+.chat div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chat .k { font-family: var(--mono); color: var(--dim); margin-right: 3px; }
+.wires { position: absolute; left: 0; }
+.log { position: absolute; left: 10px; right: 10px; border: 1px solid var(--line); border-radius: 6px;
+  background: rgba(18, 24, 33, .92); font: 7.5px/1 var(--mono); overflow: hidden; }
+.log .lh { display: flex; justify-content: space-between; padding: 6px 8px; border-bottom: 1px solid var(--line);
+  color: var(--muted); white-space: nowrap; }
+.log .lh b { color: var(--ink); font-weight: 600; }
+.log .row { display: grid; grid-template-columns: 40px 158px 30px 22px 112px 1fr; gap: 6px; align-items: center;
+  padding: 0 8px; height: 13px; white-space: nowrap; }
+.log .row > * { overflow: hidden; text-overflow: ellipsis; }
+.log .row.new { background: rgba(227, 179, 65, .07); }
+.log .when { color: var(--dim); text-align: right; }
+.log .ch { color: var(--muted); }
+.log .pill { border-radius: 3px; padding: 1.5px 0; text-align: center; font-weight: 700; color: #0d1117; }
+.log .raw { color: var(--dim); }
+.log .drop { color: #f85149; }
+.label { position: absolute; right: 10px; bottom: 5px; font: 7px var(--mono); letter-spacing: .1em;
+  color: var(--dim); text-transform: uppercase; }
 </style>
 </head>
 <body>
 <main id="app">
-  <header>
+  <header class="controls">
     <h1>Jumps &middot; simulator replay</h1>
     <select id="story" aria-label="Story"></select>
     <button id="play" type="button">Pause</button>
@@ -91,20 +106,21 @@ const FONTS = {
 };
 const LAYERS = { BACKGROUND: 1, BORDER: 2, ARTWORK: 3, OVERLAY: 4, HIGHLIGHT: 5 };
 const OWN_MEDIA = /^Interface\\AddOns\\JumpCounter\\Media\\(\w+)$/i;
-
 const mediaSrc = n => (DATA.media && DATA.media[n.toLowerCase()]) || `media/${n.toLowerCase()}.png`;
-const rgba =(c, a) => c ? `rgba(${Math.round(c[0] * 255)},${Math.round(c[1] * 255)},${Math.round(c[2] * 255)},${a ?? (c[3] ?? 1)})` : "transparent";
-const esc = s => s.replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
+const CLASS_NAMES = { WARRIOR: "Warrior", PALADIN: "Paladin", HUNTER: "Hunter", ROGUE: "Rogue", PRIEST: "Priest",
+  SHAMAN: "Shaman", MAGE: "Mage", WARLOCK: "Warlock", DRUID: "Druid" };
+
+const rgba = (c, a) => c ? `rgba(${Math.round(c[0] * 255)},${Math.round(c[1] * 255)},${Math.round(c[2] * 255)},${a ?? (c[3] ?? 1)})` : "transparent";
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
+const classColor = cls => "#" + (DATA.classColors[cls] || "ffffff");
 const warned = new Set();
 function warn(msg) { if (!warned.has(msg)) { warned.add(msg); console.warn(msg); } }
 
 // WoW text: |cAARRGGBB ... |r (nested), |T path:size|t, |n, ||.
 function markup(text, base, px) {
   const stack = [base];
-  let html = "", i = 0;
-  const color = () => stack[stack.length - 1];
-  let run = "";
-  const flush = () => { if (run) { html += `<span style="color:${color()}">${esc(run)}</span>`; run = ""; } };
+  let html = "", i = 0, run = "";
+  const flush = () => { if (run) { html += `<span style="color:${stack[stack.length - 1]}">${esc(run)}</span>`; run = ""; } };
   while (i < text.length) {
     const ch = text[i];
     if (ch === "|" && i + 1 < text.length) {
@@ -134,16 +150,16 @@ function markup(text, base, px) {
   return html;
 }
 
-// --- Laying out one screen's frames (WoW anchors, y up) -------------------
-function layout(frames, rootAt, measure) {
+// --- Laying out one window's frames (WoW anchors, y up) -------------------
+function layout(frames, measure) {
   const byId = new Map(frames.map(f => [f.id, f]));
   const box = new Map();
   function size(f) {
     let w = f.w, h = f.h;
     if (f.kind === "FontString") {
       const m = measure(f);
-      if (w == null || w === 0) w = m.w;
-      if (h == null || h === 0) h = m.h;
+      if (!w) w = m.w;
+      if (!h) h = m.h;
     }
     return [w || 0, h || 0];
   }
@@ -151,10 +167,7 @@ function layout(frames, rootAt, measure) {
     if (box.has(f.id)) return box.get(f.id);
     if (depth > 50) return { l: 0, t: 0, r: 0, b: 0 };
     const [w, h] = size(f);
-    if (f.parent == null) {                     // a window: placed by the composer
-      const b = { l: rootAt.x, t: rootAt.y, r: rootAt.x + w, b: rootAt.y + h };
-      box.set(f.id, b); return b;
-    }
+    if (f.parent == null) { const b = { l: 0, t: 0, r: w, b: h }; box.set(f.id, b); return b; }
     let L, R, T, B, CX, CY;
     for (const [p, rel, rp, x, y] of f.points || []) {
       let rb;
@@ -198,156 +211,226 @@ function measureText(f) {
   return { w: measurer.offsetWidth, h: size };
 }
 
-// Draw one screen's windows into el; rootSlots[name] = {x, y}.
-function drawFrames(el, frames, slots) {
+// One window as a diagram of its frames: outlines, the addon's colours for
+// plates and bars, its texts as they are. pos = {x, y} in the card.
+function drawWindow(card, frames, root, pos) {
   const byId = new Map(frames.map(f => [f.id, f]));
-  // Split into windows; each window laid out on its own.
-  const roots = frames.filter(f => f.parent == null);
-  for (const root of roots) {
-    const slot = slots[root.name];
-    if (!slot) continue;
-    const mine = frames.filter(f => { let g = f; while (g.parent != null) g = byId.get(g.parent); return g === root; });
-    const shownAll = f => { while (f) { if (!f.shown) return false; f = f.parent != null ? byId.get(f.parent) : null; } return true; };
-    const boxes = layout(mine, { x: 0, y: 0 }, measureText);
-    const win = document.createElement("div");
-    win.className = "ui";
-    win.style.left = slot.x + "px"; win.style.top = slot.y + "px";
-    win.style.width = root.w + "px"; win.style.height = root.h + "px";
-    for (const f of mine) {
-      if (!shownAll(f)) continue;
-      const b = boxes.get(f.id);
-      const z = depthOf(f, byId) * 100 + (f.kind === "FontString" || f.kind === "Texture"
-        ? (LAYERS[f.layer] ?? 3) * 10 + (f.sublevel ?? 0) + 5 : 0);
-      const d = document.createElement("div");
-      d.className = f.kind === "FontString" ? "fs" : "region";
-      Object.assign(d.style, { left: b.l + "px", top: b.t + "px", width: (b.r - b.l) + "px", height: (b.b - b.t) + "px", zIndex: z });
-      if (f.Alpha) d.style.opacity = f.Alpha[0];
-      if (f.Backdrop) {                        // tooltip-style backdrop: our own plain stand-in
-        warn("backdrop drawn as plain lines, not the game's: " + f.Backdrop.edgeFile);
-        d.innerHTML = `<div class="backdrop-bg" style="background:${rgba(f.BackdropColor)}"></div>` +
-          `<div class="backdrop-edge" style="border-color:${rgba(f.BackdropBorderColor || [1, 1, 1])}"></div>`;
-      }
-      if (f.kind === "Texture") {
-        if (f.ColorTexture) d.style.background = rgba(f.ColorTexture);
-        else if (f.Texture) {
-          const m = OWN_MEDIA.exec(f.Texture[0] || "");
-          if (m) d.innerHTML = `<img src="${mediaSrc(m[1])}" alt="" style="width:100%;height:100%">`;
-          else warn("not drawn (game art): " + f.Texture[0]);
-        }
-      }
-      if (f.kind === "StatusBar") {
-        const [lo, hi] = f.MinMaxValues || [0, 1];
-        const frac = hi > lo ? Math.max(0, Math.min(1, ((f.value || 0) - lo) / (hi - lo))) : 0;
-        const fill = document.createElement("div");
-        Object.assign(fill.style, { position: "absolute", left: 0, top: 0, bottom: 0, width: (frac * 100) + "%",
-          background: rgba(f.StatusBarColor || [0, 1, 0]), zIndex: 1 });
-        d.appendChild(fill);
-        d.style.zIndex = z + 50;               // above its own BACKGROUND textures
-      }
-      if (f.kind === "FontString") {
-        const [size, col] = FONTS[f.template] || [12, WHITE];
-        const base = rgba(f.TextColor || col, 1);
-        d.style.fontSize = size + "px";
-        d.innerHTML = markup(f.text || "", base, size);
-        const j = f.JustifyH ? f.JustifyH[0] : "CENTER";
-        if (f.w) {
-          d.style.textAlign = j === "LEFT" ? "left" : j === "RIGHT" ? "right" : "center";
-          d.style.overflow = "hidden"; d.style.textOverflow = "ellipsis";
-        }
-      }
-      win.appendChild(d);
+  const mine = frames.filter(f => { let g = f; while (g.parent != null) g = byId.get(g.parent); return g === root; });
+  const shownAll = f => { while (f) { if (!f.shown) return false; f = f.parent != null ? byId.get(f.parent) : null; } return true; };
+  const boxes = layout(mine, measureText);
+  const tag = document.createElement("div");
+  tag.className = "tag";
+  Object.assign(tag.style, { left: pos.x + "px", top: (pos.y - 9) + "px" });
+  tag.textContent = `${root.name}  ${root.w}×${root.h}`;
+  card.appendChild(tag);
+  const win = document.createElement("div");
+  win.className = "ui";
+  Object.assign(win.style, { left: pos.x + "px", top: pos.y + "px", width: root.w + "px", height: root.h + "px" });
+  for (const f of mine) {
+    if (!shownAll(f)) continue;
+    const b = boxes.get(f.id);
+    const z = depthOf(f, byId) * 100 + (f.kind === "FontString" || f.kind === "Texture"
+      ? (LAYERS[f.layer] ?? 3) * 10 + (f.sublevel ?? 0) + 5 : 0);
+    const d = document.createElement("div");
+    d.className = f.kind === "FontString" ? "fs" : "region";
+    Object.assign(d.style, { left: b.l + "px", top: b.t + "px", width: (b.r - b.l) + "px", height: (b.b - b.t) + "px", zIndex: z });
+    if (f.Backdrop) {          // the window: an outline in the addon's border colour
+      d.style.border = `1px solid ${rgba(f.BackdropBorderColor || [1, 1, 1], 0.9)}`;
+      d.style.borderRadius = "3px";
+      d.style.background = rgba(f.BackdropColor || [0, 0, 0], 0.55);
     }
-    el.appendChild(win);
+    if (f.kind === "Texture") {
+      if (f.ColorTexture) {
+        const [r, g, bl, a] = f.ColorTexture;
+        d.style.background = rgba([r, g, bl], Math.min(a ?? 1, 0.8));
+      } else if (f.Texture) {
+        const m = OWN_MEDIA.exec(f.Texture[0] || "");
+        if (m) d.innerHTML = `<img src="${mediaSrc(m[1])}" alt="" style="width:100%;height:100%">`;
+        else warn("not drawn (game art): " + f.Texture[0]);
+      }
+    }
+    if (f.kind === "StatusBar") {
+      const [lo, hi] = f.MinMaxValues || [0, 1];
+      const frac = hi > lo ? Math.max(0, Math.min(1, ((f.value || 0) - lo) / (hi - lo))) : 0;
+      d.innerHTML = `<div style="position:absolute;left:0;top:0;bottom:0;width:${frac * 100}%;background:${rgba(f.StatusBarColor || [0, 1, 0])}"></div>`;
+      d.style.zIndex = z + 50;
+    }
+    if (f.kind === "FontString") {
+      const [size, col] = FONTS[f.template] || [12, WHITE];
+      d.style.fontSize = size + "px";
+      d.innerHTML = markup(f.text || "", rgba(f.TextColor || col, 1), size);
+      if (f.w) {
+        const j = f.JustifyH ? f.JustifyH[0] : "CENTER";
+        d.style.textAlign = j === "LEFT" ? "left" : j === "RIGHT" ? "right" : "center";
+        d.style.overflow = "hidden"; d.style.textOverflow = "ellipsis";
+      }
+    }
+    win.appendChild(d);
   }
+  card.appendChild(win);
 }
 
-// --- Composing screens ------------------------------------------------------
-// Each screen: the duel window, the counter, the chat; notices on top.
-const SCREEN_W = 290, FULL_H = 384;
-const NOTICE_TOP = 16, CHAT_TOP = 250, CHAT_H = 132;
-const SLOTS = { JumpCounterDuelFrame: { x: 20, y: 80 }, JumpCounterFrame: { x: 55, y: 160 } };
-const GRID_SLOTS = { JumpCounterDuelFrame: { x: 0, y: 16 } };
+// --- Messages ------------------------------------------------------------------
+// m = [time, from, class, channel, message, [recipients], dropped]
+const TAGS = {
+  DQ: ["#e3b341", "invite: 30 s duel"], DA: ["#e3b341", "accepts"], DG: ["#e3b341", "go: duel starts"],
+  DN: ["#f85149", "declines"], DP: ["#3fb950", f => `progress: ${f[3]} jumps`],
+  DF: ["#a371f7", f => `final score: ${f[5]}`], T: ["#58a6ff", f => `score: ${Number(f[1]).toLocaleString("en-US")} jumps`],
+  R2: ["#8b949e", f => `relays ${f[3]}`], R: ["#8b949e", "relays a score"],
+  REQ: ["#8b949e", "asks for scores"], ME: ["#8b949e", "who am I"],
+};
+function describe(msg) {
+  const f = msg.split(":");
+  const t = TAGS[f[0]] || ["#8b949e", ""];
+  return { tag: f[0], color: t[0], text: typeof t[1] === "function" ? t[1](f) : t[1] };
+}
 
-function stageSize(story) {
+// --- Composing ---------------------------------------------------------------
+const TOP = 30, CARD_W = 274, GAP = 10, FULL_CARD_H = 262, GRID_CARD_H = 110, WIRE_H = 46, LOG_ROWS = 12;
+const LOG_H = 24 + LOG_ROWS * 13 + 4;
+
+function geometry(story) {
   const n = story.steps[0].screens.length;
-  if (story.screens === "grid") {
-    const cols = story.cols || 3, rows = Math.ceil(n / cols);
-    return { w: 24 + cols * 266, h: 30 + rows * 100 };
-  }
-  return { w: 20 + n * (SCREEN_W + 10), h: FULL_H + 22 };
+  const grid = story.screens === "grid";
+  const cols = grid ? (story.cols || 2) : n;
+  const rows = Math.ceil(n / cols);
+  const cardH = grid ? GRID_CARD_H : FULL_CARD_H;
+  const w = Math.max(620, GAP + cols * (CARD_W + GAP));
+  const cardsH = rows * (cardH + GAP);
+  const wire = grid ? 0 : WIRE_H;
+  const logY = TOP + GAP + cardsH + wire;
+  return { grid, cols, rows, cardH, w, h: logY + LOG_H + 18, logY, wireY: TOP + GAP + cardsH - 4, n,
+    left: (w - (cols * (CARD_W + GAP) - GAP)) / 2 };
 }
 
 function drawStep(story, idx) {
-  const step = story.steps[idx];
+  const step = story.steps[idx], t0 = story.t0 ?? story.steps[0].t;
+  const g = geometry(story);
   const stage = document.getElementById("stage");
-  const size = stageSize(story);
   stage.innerHTML = "";
-  stage.style.width = size.w + "px"; stage.style.height = size.h + "px";
-  stage.style.transform = `scale(${SCALE})`;
-  stage.parentElement.style.width = (size.w * SCALE) + "px";
-  stage.parentElement.style.height = (size.h * SCALE) + "px";
+  Object.assign(stage.style, { width: g.w + "px", height: g.h + "px", transform: `scale(${SCALE})` });
+  stage.parentElement.style.width = (g.w * SCALE) + "px";
+  stage.parentElement.style.height = (g.h * SCALE) + "px";
+
+  // Messages so far, and the ones sent in the last second (drawn as arcs).
+  const all = [];
+  let dropped = 0;
+  for (let i = 0; i <= idx; i++) for (const m of story.steps[i].messages || []) { all.push(m); if (m[6]) dropped++; }
+  const recent = all.filter(m => step.t - m[0] < 1);
+  const senders = new Set(recent.map(m => m[1]));
+
+  const top = document.createElement("div");
+  top.className = "top";
+  top.innerHTML = `<span><b>simulator</b> &nbsp;${story.clients || g.n} clients, each running the real JumpCounter.lua` +
+    `${story.clients && story.clients > g.n ? ` &middot; ${g.n} shown` : ""}` +
+    `${story.throttle ? " &middot; game's message limit on" : ""}</span><span class="t">t = ${(step.t - t0).toFixed(2)} s</span>`;
+  stage.appendChild(top);
+
+  const centers = {};
   step.screens.forEach((sc, i) => {
-    const el = document.createElement("div");
-    el.className = "screen";
-    const grid = story.screens === "grid";
-    const cols = story.cols || 3;
-    const x = grid ? 12 + (i % cols) * 266 : 15 + i * (SCREEN_W + 10);
-    const y = grid ? 10 + Math.floor(i / cols) * 100 : 10;
-    Object.assign(el.style, { left: x + "px", top: y + "px", width: (grid ? 250 : SCREEN_W) + "px", height: (grid ? 92 : FULL_H) + "px" });
-    const cc = DATA.classColors[sc.class] || "ffffff";
-    el.innerHTML = `<div class="who">${grid ? "" : "On "}<span style="color:#${cc}">${esc(sc.label)}</span>${grid ? "" : "'s screen"}</div>`;
-    drawFrames(el, sc.frames, grid ? GRID_SLOTS : SLOTS);
-    if (!grid) {
-      const now = step.t;
-      // Centre-screen notices (the game shows them for about 10 s).
-      // Centre-screen notices: the newest on top, two at most, each shown
-      // for about 10 s with a fade at the end (like the game's raid warnings).
-      const box = document.createElement("div");
-      Object.assign(box.style, { position: "absolute", left: "-6px", right: "-6px", top: NOTICE_TOP + "px", height: "60px",
-        display: "flex", flexDirection: "column", justifyContent: "flex-end" });
-      sc.notices.slice(-2).reverse().forEach(([at, text]) => {
-        const n = document.createElement("div");
-        n.className = "notice";
-        n.style.position = "static";
-        const age = now - at;
-        n.style.opacity = age > 8 ? Math.max(0, 1 - (age - 8) / 2) : 1;
-        n.innerHTML = markup(text, "#ff4700", 13);
-        box.appendChild(n);
-      });
-      el.appendChild(box);
+    const col = i % g.cols, row = Math.floor(i / g.cols);
+    const x = g.left + col * (CARD_W + GAP), y = TOP + GAP + row * (g.cardH + GAP);
+    centers[sc.label] = x + CARD_W / 2;
+    const card = document.createElement("div");
+    card.className = "card" + (senders.has(sc.label) ? " sending" : "");
+    Object.assign(card.style, { left: x + "px", top: y + "px", width: CARD_W + "px", height: g.cardH + "px" });
+    card.innerHTML = `<div class="head">client ${(story.clientIndex || [])[i] || i + 1} &middot; ` +
+      `<b style="color:${classColor(sc.class)}">${esc(sc.label)}</b> &middot; ${CLASS_NAMES[sc.class] || ""}</div>`;
+    const roots = sc.frames.filter(f => f.parent == null);
+    const duel = roots.find(f => f.name === "JumpCounterDuelFrame");
+    const counter = roots.find(f => f.name === "JumpCounterFrame");
+    if (duel) drawWindow(card, sc.frames, duel, { x: 12, y: 30 });
+    else {
+      const n = document.createElement("div");
+      n.className = "tag";
+      Object.assign(n.style, { left: "12px", top: "58px", fontSize: "7.5px" });
+      n.textContent = g.grid ? "duel over" : "no duel window: not in this duel";
+      card.appendChild(n);
+    }
+    if (!g.grid) {
+      if (counter) drawWindow(card, sc.frames, counter, { x: 47, y: 116 });
+      // Chat and centre-screen messages: the last lines.
+      const lines = [...sc.chat.map(([at, s]) => [at, "chat", s]), ...sc.notices.map(([at, s]) => [at, "centre", s])]
+        .sort((a, b) => a[0] - b[0]).slice(-4);
       const chat = document.createElement("div");
       chat.className = "chat";
-      Object.assign(chat.style, { left: "0px", top: CHAT_TOP + "px", width: SCREEN_W + "px", height: CHAT_H + "px" });
-      chat.innerHTML = sc.chat.map(([, text]) => `<div>${markup(text, "#ffffff", 12)}</div>`).join("");
-      el.appendChild(chat);
+      chat.style.top = "203px";
+      chat.innerHTML = lines.map(([, k, s]) => `<div><span class="k">${k}</span>${markup(s.replace(/^\|cff33ff99Jumps\|r: /, ""), "#c9d1d9", 8)}</div>`).join("");
+      card.appendChild(chat);
     }
-    stage.appendChild(el);
+    stage.appendChild(card);
   });
+
+  // Wires: each recent message as an arc from the sender to the clients shown.
+  if (!g.grid) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "wires");
+    svg.setAttribute("width", g.w); svg.setAttribute("height", WIRE_H);
+    svg.style.top = g.wireY + "px";
+    const base = WIRE_H - 9;
+    let html = "";
+    for (const x of Object.values(centers)) {
+      html += `<line x1="${x}" y1="0" x2="${x}" y2="${base}" stroke="#3a4658" stroke-width="1"/>` +
+        `<circle cx="${x}" cy="${base}" r="2.5" fill="#3a4658"/>`;
+    }
+    let k = 0;
+    for (const m of recent) {
+      const d = describe(m[4]);
+      const x1 = centers[m[1]];
+      if (x1 == null) continue;
+      for (const to of m[5] || []) {
+        const x2 = centers[to];
+        if (x2 == null) continue;
+        const op = Math.max(0.3, 1 - (step.t - m[0]) * 0.7);
+        const lift = 13 + (k % 2) * 6, mx = (x1 + x2) / 2;
+        html += `<path d="M${x1},${base} Q${mx},${base - lift * 2} ${x2},${base}" fill="none" stroke="${d.color}" stroke-width="1.2" opacity="${op}"/>` +
+          `<circle cx="${x2}" cy="${base}" r="2.8" fill="${d.color}" opacity="${op}"/>` +
+          `<text x="${mx}" y="${base - lift - 3}" text-anchor="middle" fill="${d.color}" opacity="${op}" ` +
+          `font-family="ui-monospace, Consolas, monospace" font-size="7.5" font-weight="700">${esc(d.tag)}</text>`;
+        k++;
+      }
+    }
+    svg.innerHTML = html;
+    stage.appendChild(svg);
+  }
+
+  // The message log.
+  const log = document.createElement("div");
+  log.className = "log";
+  Object.assign(log.style, { top: g.logY + "px", height: LOG_H + "px" });
+  log.innerHTML = `<div class="lh"><span><b>addon messages</b> &nbsp;between the clients, as the simulator routed them</span>` +
+    `<span>sent <b>${all.length}</b> &middot; dropped by the limit <b class="${dropped ? "drop" : ""}">${dropped}</b></span></div>` +
+    all.slice(-LOG_ROWS).map(m => {
+      const d = describe(m[4]);
+      const to = m[6] ? `<span class="drop">dropped</span>` : (m[5].length === 1 ? esc(m[5][0]) : `${m[5].length} clients`);
+      return `<div class="row${step.t - m[0] < 0.26 ? " new" : ""}"><span class="when">${(m[0] - t0).toFixed(2)}s</span>` +
+        `<span><span style="color:${classColor(m[2])}">${esc(m[1])}</span> <span class="ch">&rarr;</span> ${to}</span>` +
+        `<span class="ch">${esc(m[3].toLowerCase())}</span>` +
+        `<span class="pill" style="background:${d.color}">${esc(d.tag)}</span><span>${esc(d.text)}</span>` +
+        `<span class="raw">${esc(m[4])}</span></div>`;
+    }).join("");
+  stage.appendChild(log);
+
   const label = document.createElement("div");
   label.className = "label"; label.textContent = "Simulator replay";
   stage.appendChild(label);
-  if (step.caption || story.caption) {
-    const c = document.createElement("div");
-    c.className = "caption"; c.textContent = step.caption || story.caption;
-    stage.appendChild(c);
-  }
+  return g;
 }
 
-// --- Player -----------------------------------------------------------------
+// --- Player -------------------------------------------------------------------
 let story, idx = 0, playing = !CAPTURE, timer = null;
 function pick(id) {
   story = DATA.stories.find(s => s.id === id) || DATA.stories[0];
   idx = 0;
   const scrub = document.getElementById("scrub");
   scrub.max = story.steps.length - 1; scrub.value = 0;
-  document.getElementById("note").textContent = story.note || "";
+  document.getElementById("note").textContent = story.title || "";
   show();
 }
 function show() {
   drawStep(story, idx);
   document.getElementById("scrub").value = idx;
-  const t0 = story.steps[0].t;
-  document.getElementById("clock").textContent = (story.steps[idx].t - t0).toFixed(1) + " s";
+  document.getElementById("clock").textContent = (story.steps[idx].t - (story.t0 ?? story.steps[0].t)).toFixed(2) + " s";
 }
 function tick() {
   if (!playing) return;
@@ -358,31 +441,23 @@ function tick() {
   timer = setTimeout(tick, (idx === 0 ? 1.5 : dt) * 1000 / speed);
 }
 
-document.fonts.load('12px "Philosopher"').finally(() => {
-  measurer = document.createElement("span");
-  Object.assign(measurer.style, { position: "absolute", visibility: "hidden", whiteSpace: "pre", fontFamily: "Philosopher, serif", lineHeight: 1 });
-  document.body.appendChild(measurer);
-  if (CAPTURE) {
-    document.body.classList.add("capture");
-    const app = document.getElementById("app");
-    document.body.replaceChildren(document.getElementById("stage").parentElement, measurer);
-    story = DATA.stories.find(s => s.id === params.get("story")) || DATA.stories[0];
-    const want = Number(params.get("i") ?? -1);
-    idx = want >= 0 ? Math.min(want, story.steps.length - 1) : story.steps.length - 1;
-    drawStep(story, idx);
-    // For tools/replay/capture.mjs: redraw any step without reloading.
-    window.drawFor = (id, i) => {
-      const s = DATA.stories.find(x => x.id === id);
-      drawStep(s, Math.min(i, s.steps.length - 1));
-      const size = stageSize(s);
-      return { w: Math.ceil(size.w * SCALE), h: Math.ceil(size.h * SCALE) };
-    };
-    document.title = "ready";
-    return;
-  }
+measurer = document.createElement("span");
+Object.assign(measurer.style, { position: "absolute", visibility: "hidden", whiteSpace: "pre",
+  fontFamily: getComputedStyle(document.documentElement).getPropertyValue("--sans"), lineHeight: 1 });
+document.body.appendChild(measurer);
+if (CAPTURE) {
+  document.body.replaceChildren(document.getElementById("stage").parentElement, measurer);
+  // For tools/replay/capture.mjs: draw any step, return the picture's size.
+  window.drawFor = (id, i) => {
+    const s = DATA.stories.find(x => x.id === id);
+    const g = drawStep(s, Math.min(i, s.steps.length - 1));
+    return { w: Math.ceil(g.w * SCALE), h: Math.ceil(g.h * SCALE) };
+  };
+  document.title = "ready";
+} else {
   const sel = document.getElementById("story");
   DATA.stories.forEach(s => sel.add(new Option(s.title, s.id)));
-  sel.onchange = () => { clearTimeout(timer); pick(sel.value); if (playing) tick(); };
+  sel.onchange = () => { clearTimeout(timer); pick(sel.value); if (playing) timer = setTimeout(tick, 600); };
   document.getElementById("play").onclick = e => {
     playing = !playing; e.target.textContent = playing ? "Pause" : "Play";
     clearTimeout(timer); if (playing) tick();
@@ -390,7 +465,7 @@ document.fonts.load('12px "Philosopher"').finally(() => {
   document.getElementById("scrub").oninput = e => { idx = Number(e.target.value); show(); };
   pick(params.get("story") || DATA.stories[0].id);
   if (playing) timer = setTimeout(tick, 1000);
-});
+}
 </script>
 </body>
 </html>

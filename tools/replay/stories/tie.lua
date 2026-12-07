@@ -8,9 +8,9 @@ local B = R.NewPlayer({ name = "Oswin", second = "Hale", class = "DRUID", guild 
 R.Start({ A, B })
 R.Watch(A) R.Watch(B)
 A:Slash("duel")
-Sim.Advance(11, 0.1)
+R.Play(11, 0.5)                            -- invite, accept, go; the countdown runs
 -- 22 jumps each; Tarvik is a beat ahead all the way and lands his 22nd first.
 local ja = R.Jumper(A, 4.3, 1.2, 4.3 + 21 * 1.2 + 0.1)
 local jb = R.Jumper(B, 5.0, 1.17, 5.0 + 21 * 1.17 + 0.1)
 R.Play(46, 0.25, function(t) ja(t) jb(t) end)
-return R.Result({ id = "tie", title = "A tie, decided by who got there first", screens = "side" })
+return R.Result({ id = "tie", title = "A tie, decided by who got there first", screens = "side", clients = #Sim.clients })

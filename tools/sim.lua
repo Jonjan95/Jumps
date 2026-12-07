@@ -127,6 +127,17 @@ end
 ---------------------------------------------------------------------------
 -- Messaging
 ---------------------------------------------------------------------------
+-- Record mode: every addon message, for the replay's message log.
+-- to = the clients it reached, or nil when the message limit dropped it.
+Sim.messages = {}
+function Sim.LogMessage(from, channel, msg, to)
+    if not Sim.record then return end
+    local names = {}
+    for _, c in ipairs(to or {}) do names[#names + 1] = c.fullName end
+    table.insert(Sim.messages, { t = Sim.now, from = from.fullName, class = from.class, channel = channel,
+        msg = msg, to = names, dropped = to == nil })
+end
+
 local function Deliver(to, event, ...)
     if to.offline then return end
     local args = { ... }
@@ -157,18 +168,24 @@ local function RouteAddon(from, prefix, msg, channel, target)
     from.sentTags[channel .. ":" .. tag] = (from.sentTags[channel .. ":" .. tag] or 0) + 1
     if #msg > 255 then record_error(from, "SendAddonMessage", "message over 255 bytes: " .. #msg) end
     Sim.maxLen[tag] = math.max(Sim.maxLen[tag] or 0, #msg)
-    if not Allowed(from, tag) then return 3 end
+    if not Allowed(from, tag) then Sim.LogMessage(from, channel, msg, nil) return 3 end
     local sender = from.fullName .. "-" .. from.realm
+    local got = Sim.record and {}
     for _, c in ipairs(Sim.clients) do
         if channel == "GUILD" then
-            if c.guild and c.guild == from.guild then Deliver(c, "CHAT_MSG_ADDON", prefix, msg, channel, sender) end
+            if c.guild and c.guild == from.guild then
+                if got and c ~= from and not c.offline then got[#got + 1] = c end
+                Deliver(c, "CHAT_MSG_ADDON", prefix, msg, channel, sender)
+            end
         elseif channel == "WHISPER" then
             local short = target:match("^[^-]+")
             if c.name == short or c.fullName == short or c.fullName == target then
+                if got and not c.offline then got[#got + 1] = c end
                 Deliver(c, "CHAT_MSG_ADDON", prefix, msg, channel, sender)
             end
         end
     end
+    Sim.LogMessage(from, channel, msg, got)
 end
 
 local function RouteBNet(from, gameAccountID, prefix, msg)
@@ -178,15 +195,18 @@ local function RouteBNet(from, gameAccountID, prefix, msg)
     from.sentTags["BNET:" .. tag] = (from.sentTags["BNET:" .. tag] or 0) + 1
     if #msg > 255 then record_error(from, "BNSendGameData", "message over 255 bytes: " .. #msg) end
     Sim.maxLen[tag] = math.max(Sim.maxLen[tag] or 0, #msg)
-    if not Allowed(from, tag) then return end
+    if not Allowed(from, tag) then Sim.LogMessage(from, "BNET", msg, nil) return end
+    local got = Sim.record and {}
     for _, c in ipairs(Sim.clients) do
         -- Battle.net game data only reaches actual Battle.net friends.
         local friends = false
         for _, f in ipairs(c.bnetFriends or {}) do if f == from.bnetId then friends = true end end
         if c.gameAccountID == gameAccountID and friends then
+            if got and not c.offline then got[#got + 1] = c end
             Deliver(c, "BN_CHAT_MSG_ADDON", prefix, msg, "WHISPER", from.gameAccountID)
         end
     end
+    Sim.LogMessage(from, "BNET", msg, got)
 end
 
 ---------------------------------------------------------------------------

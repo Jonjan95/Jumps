@@ -9,9 +9,9 @@ R.Start({ A, B })
 A.env.JumpCounterDB.settings.duels, B.env.JumpCounterDB.settings.duels = true, true
 R.Watch(A) R.Watch(B)
 A:Slash("duel")
-Sim.Advance(11, 0.1)                       -- invite, accept; the countdown runs
+R.Play(11, 0.5)                            -- invite, accept, go; the countdown runs
 -- Brannoc starts fast and tires; Seliwen starts slow and finishes strong.
 local ja = R.Jumper(A, 4.2, function(e) return 0.9 + e * 0.012 end, 34)
 local jb = R.Jumper(B, 4.6, function(e) return 1.25 - e * 0.016 end, 34)
 R.Play(46, 0.25, function(t) ja(t) jb(t) end)
-return R.Result({ id = "duel", title = "Jump duel", screens = "side" })
+return R.Result({ id = "duel", title = "Jump duel", screens = "side", clients = #Sim.clients })

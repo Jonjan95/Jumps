@@ -8,8 +8,8 @@ local B = R.NewPlayer({ name = "Hollis", second = "Brand", class = "PALADIN", gu
 R.Start({ A, B })
 R.Watch(A) R.Watch(B)
 A:Slash("duel")
-Sim.Advance(11, 0.1)
+R.Play(11, 0.5)                            -- invite, accept, go; the countdown runs
 local ja = R.Jumper(A, 4.2, 0.98, 34)
 local jb = R.Jumper(B, 4.4, 1.08, 34)
 R.Play(46, 0.25, function(t) ja(t) jb(t) end)
-return R.Result({ id = "rank", title = "Duel rank up", screens = "side" })
+return R.Result({ id = "rank", title = "Duel rank up", screens = "side", clients = #Sim.clients })

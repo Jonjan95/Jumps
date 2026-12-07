@@ -3,6 +3,15 @@
 Status: Done (2026-12-07), waiting for Jonathan's look
 Plan reference: none (no docs/PLAN.md). Asked for as pictures for the portfolio case study.
 
+## Revision 2: a test-harness view
+
+Jonathan compared the first pictures with his in-game screenshots: close, but they read as "made up", because the
+game's look is Blizzard art the pictures can't use. His real screenshots now carry the game's look; the replay
+shows what only the simulator can: several clients running the real addon, the addon messages between them
+(invite, accept, go, progress, final score, scores and relays) as arcs and a log, and the addon's windows drawn as a
+diagram of their frames with their real texts and numbers. `Sim.record` also logs every addon message
+(`Sim.messages`: time, sender, channel, message, who got it, or dropped by the message limit).
+
 ## Goal
 
 Run duel scenarios in the existing multi-client simulator and get pictures of what the addon really shows on
@@ -51,8 +60,7 @@ Each story also shows the on-screen counter (jump total, level, tier star, XP ba
 | `tools/replay/stories/*.lua` | New | `duel`, `tie`, `watchers`, `crowd`, `rank` (R1-R5): sets up clients with made-up names, plays the duel through the sim, snapshots every 0.25 s of sim time. |
 | `tools/replay/build.py` | New | Runs the stories through lupa (like `runsim.py`), writes the standalone player (snapshots, font and images inlined), captures stills and frames, and assembles GIF/WebP with Pillow. |
 | `tools/replay/capture.mjs` | New | Drives headless Edge over the DevTools protocol (Node's own WebSocket, nothing to install) to screenshot each step. |
-| `tools/replay/fonts/` | New | Philosopher (SIL Open Font License, `OFL.txt` beside it). |
-| `tools/replay/player.html` | New | The renderer: resolves WoW anchors (point, relative point, offsets, y up) into absolute boxes, draws backdrops, colour textures, status bars and font strings (with `\|cff` colour codes); has play/pause/scrub and `#story=R1&t=12.5` for captures. |
+| `tools/replay/player.html` | New | The test-harness view (revision 2): a card per client with its windows drawn as a diagram of their frames (WoW anchors resolved into boxes; real texts, colours, bars, sizes), arcs for the messages between clients, and the message log. Play/pause/scrub; `?capture=1` for captures. |
 | `tools/replay/media/` | New | The addon's own `Media\*.tga` converted to PNG for the page (tier stars, icon). |
 | `tools/scenario_replay.lua` + `check.sh` | New / changed | Runs R1 twice, record on and off, and checks the results match; checks the snapshot has the duel window with the right score. |
 | `docs/media/replay/` | New | The finished pictures (stills, GIF, WebP, standalone player). `docs\` is already left out of the zip. |
@@ -65,7 +73,7 @@ Each story also shows the on-screen counter (jump total, level, tier star, XP ba
   texture and a few icons inside text (crown, faction banner, ready check). The renderer draws the border as a
   thin gold-bronze line in the addon's own border colour, the bar as a flat colour in the addon's bar colour,
   and leaves the Blizzard icons out. Only `Media\` images appear as images.
-- **Font:** the game font (Friz Quadrata) is Blizzard's. The pictures use Philosopher, a free font in a similar style.
+- **Font:** the game font (Friz Quadrata) is Blizzard's. The view uses the system UI and monospace fonts: it is a diagram, not a copy of the game.
 - **Record mode gives only what the look needs** besides the layout calls: the game's class colours (the plain sim
   uses a dummy colour), the `Media\` load flags of a restarted game (so the tier stars are the addon's own images)
   and `GameFontNormalHuge` (the counter's total uses it in the game). `scenario_replay` compares the runs with
@@ -105,5 +113,6 @@ All answered on 2026-12-07 ("Yes, build it"): see Decisions.
 | --- | --- |
 | 2026-12-07 | Spec drafted. Duels stay 1 v 1; "3-player" and "crowd" stories show watchers and many duels. |
 | 2026-12-07 | Approved with the defaults: plain dark background, "Simulator replay" label in each picture, invented names, finished pictures committed, 3x speed. |
-| 2026-12-07 | Font: **Philosopher** instead of Marcellus. Marcellus draws 0 like O and 1 like l, which misreads every score; Philosopher (also SIL OFL) has clear digits in a similar flared style. |
+| 2026-12-07 | Revision 2 (Jonathan: "lets try and do that"): test-harness view instead of a game-like one; message logging in record mode; stories snapshot from the challenge on, so the handshake shows. Philosopher font dropped. Animated WebP is lossless (about half the size of lossy for this flat UI). Output about 16 MB; the crowd WebP is the largest (4.2 MB). |
+| 2026-12-07 | Font: **Philosopher** instead of Marcellus (first version only). Marcellus draws 0 like O and 1 like l, which misreads every score; Philosopher (also SIL OFL) has clear digits in a similar flared style. |
 | 2026-12-07 | GIF only for R1 (the headline); WebP for all five. A shared 256-colour palette keeps class colours true in the GIF. All output is about 14 MB: stills ~0.2-0.7 MB each at 2x, WebP ~1 MB each, the GIF ~0.5 MB, the standalone player 1.7 MB. |

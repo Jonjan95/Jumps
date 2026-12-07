@@ -21,9 +21,10 @@ EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 # step (negative: from the end), or (text, seconds) = that long after the text
 # first shows on any screen (window, chat or centre-screen message).
 STORIES = [
-    ("duel", [("duel-start", 0.5), ("duel-live", 17), ("duel-close", 28.5), ("duel-result", ("Good fight!", 0.5))], ("gif", "webp")),
+    ("duel", [("duel-handshake", ("DG:", 0.4)), ("duel-live", 28), ("duel-close", 39.5),
+              ("duel-result", ("Good fight!", 0.5))], ("gif", "webp")),
     ("tie", [("tie-level", ("22  -  22", 0.25)), ("tie-result", ("you got there first", 0.5))], ("webp",)),
-    ("watchers", [("watchers-live", 15), ("watchers-result", ("beat Tarvik Moss", 0.5))], ("webp",)),
+    ("watchers", [("watchers-live", 26), ("watchers-result", ("beat Tarvik Moss", 0.5))], ("webp",)),
     ("crowd", [("crowd", 16)], ("webp",)),
     ("rank", [("rank-up", ("Duel rank up", 0.5))], ("webp",)),
 ]
@@ -82,8 +83,6 @@ def standalone(stories):
         packed.append(st)
     data = {"stories": packed, "pool": pool, "classColors": colors, "media": media}
     page = read(os.path.join(HERE, "player.html"))
-    page = page.replace('url("fonts/Philosopher-Regular.ttf")',
-                        'url("' + data_uri(os.path.join(HERE, "fonts", "Philosopher-Regular.ttf"), "font/ttf") + '")')
     page = page.replace('<script src="replay-data.js"></script>',
                         "<script>window.REPLAY = " + json.dumps(data, separators=(",", ":")) + ";</script>")
     return page
@@ -94,11 +93,12 @@ def step_text(step):
     for sc in step["screens"]:
         out += [f.get("text", "") for f in sc["frames"] if f.get("shown")]
         out += [c[1] for c in sc["chat"]] + [n[1] for n in sc["notices"]]
+    out += [m[4] for m in step.get("messages", [])]
     return re.sub(r"\|c[0-9a-fA-F]{8}|\|r", "", chr(10).join(out))
 
 
-def nearest(steps, at):
-    t0, t1 = steps[0]["t"], steps[-1]["t"]
+def nearest(steps, at, t0=None):
+    t0, t1 = (steps[0]["t"] if t0 is None else t0), steps[-1]["t"]
     if isinstance(at, tuple):
         text, after = at
         first = next((s["t"] for s in steps if text in step_text(s)), None)
@@ -144,7 +144,7 @@ def main():
     shots = []
     for (sid, stills, _), st in zip(STORIES, stories):
         for name, at in stills:
-            shots.append({"story": sid, "i": nearest(st["steps"], at), "out": os.path.join(OUT, name + ".png")})
+            shots.append({"story": sid, "i": nearest(st["steps"], at, st.get("t0")), "out": os.path.join(OUT, name + ".png")})
     log = capture(page_path, shots, STILL_SCALE)
 
     tmp = tempfile.mkdtemp(prefix="jumps-frames-")
@@ -182,7 +182,7 @@ def main():
                             loop=0, optimize=True, disposal=1)
             if "webp" in animate:
                 keep_i[0].save(os.path.join(OUT, sid + ".webp"), save_all=True, append_images=keep_i[1:], duration=keep_d,
-                               loop=0, quality=82, method=4)
+                               loop=0, lossless=True, quality=100, method=4)
             print(f"{sid}: {len(keep_i)} frames")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

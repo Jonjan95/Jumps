@@ -113,12 +113,21 @@ end
 -- Screens ------------------------------------------------------------------
 -- Chat lines and centre-screen notices get the time they first appeared.
 function R.Watch(c, label)
+    R.seenMessages = #(Sim.messages or {})
+    R.t0 = R.t0 or Sim.now                -- the story's time 0: when watching starts
     table.insert(R.watched, { c = c, label = label or c.fullName, chat = {}, seenPrints = #c.prints,
         notices = {}, seenNotices = #c.notices })
 end
 
+R.seenMessages = 0
 function R.Snap(caption)
-    local step = { t = Sim.now, caption = caption, screens = {} }
+    local step = { t = Sim.now, caption = caption, screens = {}, messages = {} }
+    -- Addon messages sent since the last step (Sim.messages, record mode).
+    for i = R.seenMessages + 1, #(Sim.messages or {}) do
+        local m = Sim.messages[i]
+        step.messages[#step.messages + 1] = { m.t, m.from, m.class, m.channel, m.msg, m.to, m.dropped }
+    end
+    R.seenMessages = #(Sim.messages or {})
     for _, w in ipairs(R.watched) do
         local c = w.c
         if #c.prints < w.seenPrints then w.seenPrints = 0 end       -- a story cleared prints
@@ -207,8 +216,18 @@ function R.Jumper(c, from, gap, stopAt)
     end
 end
 
+-- For each watched client, its place in `list` (client numbers in the picture).
+function R.Indexes(list)
+    local out = {}
+    for _, w in ipairs(R.watched) do
+        for i, c in ipairs(list) do if c == w.c then out[#out + 1] = i end end
+    end
+    return out
+end
+
 function R.Result(meta)
     meta.steps = R.steps
+    meta.t0 = R.t0
     meta.errors = Sim.errors
     return R.Json(meta)
 end

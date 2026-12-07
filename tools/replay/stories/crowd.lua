@@ -43,4 +43,4 @@ for _, c in ipairs(P) do
 end
 Run(6)
 R.Play(44, 0.25, function() Hop(t0) t0 = t0 + 0.05 end)
-return R.Result({ id = "crowd", title = "A crowd: three duels at once, 11 players", screens = "grid", cols = 2 })
+return R.Result({ id = "crowd", title = "A crowd: three duels at once, 11 players", screens = "grid", cols = 2, clients = #P, throttle = true, clientIndex = R.Indexes(P) })

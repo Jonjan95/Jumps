@@ -72,6 +72,21 @@ local counter = Find(last, "Brannoc Vell", function(f) return f.text == tostring
 check(counter ~= nil, "the counter shows the account's total (" .. total .. ")")
 local bar = Find(last, "Brannoc Vell", function(f) return f.kind == "StatusBar" end)
 check(bar and bar.MinMaxValues and bar.StatusBarColor, "the XP bar has its range and colour")
+-- The message log: the duel's handshake, progress and final scores, in order.
+local tags, firstAt = {}, {}
+for _, st in ipairs(R1.steps) do
+    for _, m in ipairs(st.messages) do
+        local tag = m[5]:match("^[^:]+")
+        tags[tag] = (tags[tag] or 0) + 1
+        firstAt[tag] = firstAt[tag] or m[1]
+    end
+end
+check(tags.DQ == 1 and tags.DA == 1 and tags.DG == 1 and (tags.DP or 0) >= 40 and tags.DF == 2,
+    ("the message log has the duel: DQ %d, DA %d, DG %d, DP %d, DF %d"):format(tags.DQ or 0, tags.DA or 0,
+        tags.DG or 0, tags.DP or 0, tags.DF or 0))
+check(firstAt.DQ and firstAt.DQ < firstAt.DA and firstAt.DA < firstAt.DG and firstAt.DG < firstAt.DP
+    and firstAt.DP < firstAt.DF, "invite, accept, go, progress, final: in that order")
+check(#S0.messages == 0, "without record mode nothing is logged")
 local json = R1.Json(last)
 check(json:sub(1, 1) == "{" and not json:find("function:") and not json:find("table:"), "the snapshot is plain JSON")
 return table.concat(out, "\n")
