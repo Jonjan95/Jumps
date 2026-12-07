@@ -31,12 +31,20 @@ next to `tools\`:
 `compile51.py` compiles it (this catches Lua 5.1 limits like 200 locals and 60 upvalues), `loadtest.py` loads it
 against a stub WoW API, and `runsim.py` + `sim.lua` run each scenario in the list in a multi-client simulator.
 The run takes about 25 s.
-Passing: `lua5.1: OK`, `luajit: OK`, `load OK`, then 50 lines of the form `scenario_x: N passed, 0 failed`.
+Passing: `lua5.1: OK`, `luajit: OK`, `load OK`, then 51 lines of the form `scenario_x: N passed, 0 failed`.
 No line may start with `FAIL`, and no `Traceback` or non-zero `errors:` may appear. `scenario_secret` prints counts
 instead of PASS lines, so its `0 passed, 0 failed` with `errors: 0` is a pass. Without the local saved copies,
 `scenario_savedload: skipped` is expected. In a worktree, copy those two files from the main checkout's `tools\`
 to run it.
 A new `tools\scenario_*.lua` only runs once its name is added to the loop in `check.sh`.
+
+## Simulator replay pictures
+`python tools/replay/build.py` runs the duel stories in `tools\replay\stories\` in the simulator with
+`Sim.record = true` (the real `JumpCounter.lua`), and writes stills (PNG), animations (GIF, WebP) and a standalone
+player page to `docs\media\replay\`. It needs `tools\pylib`, Node and Microsoft Edge, and takes about 3 minutes;
+`build.py duel --stills` is quicker. `player.html` draws only the addon's own `Media\` images: Blizzard art the
+windows use in the game is replaced by plain lines and colours. Spec: `docs\specs\sim-replay.md`.
+`scenario_replay` checks that record mode changes nothing.
 
 ## Release
 1. Write the change's `## [X.Y.Z] - YYYY-MM-DD` section in `CHANGELOG.md` with the change itself. The workflow

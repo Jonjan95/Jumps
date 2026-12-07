@@ -18,6 +18,44 @@ end
 ---------------------------------------------------------------------------
 -- Fake UI objects
 ---------------------------------------------------------------------------
+---------------------------------------------------------------------------
+-- Record mode (Sim.record = true, off by default): the layout calls the addon
+-- makes (anchors, sizes, colours, textures, fonts) are kept in o._rec, so
+-- tools/replay can draw the frames. They still do nothing else, and with
+-- Sim.record off nothing is kept: the addon behaves exactly the same.
+---------------------------------------------------------------------------
+local RECORDED = {}
+do
+    local function rec(o) o._rec = o._rec or {} return o._rec end
+    local function keep(field)
+        return function(self, ...) rec(self)[field] = { n = select("#", ...), ... } end
+    end
+    for _, k in ipairs({ "SetColorTexture", "SetTexture", "SetVertexColor", "SetTexCoord", "SetTextColor",
+        "SetStatusBarColor", "SetStatusBarTexture", "SetMinMaxValues", "SetBackdrop", "SetBackdropColor",
+        "SetBackdropBorderColor", "SetAlpha", "SetFontObject", "SetJustifyH", "SetJustifyV", "SetWordWrap",
+        "SetFrameStrata", "SetDrawLayer", "SetFont" }) do
+        RECORDED[k] = keep(k)
+    end
+    function RECORDED:SetSize(w, h) local r = rec(self) r.w, r.h = w, h end
+    function RECORDED:SetWidth(w) rec(self).w = w end
+    function RECORDED:SetHeight(h) rec(self).h = h end
+    function RECORDED:ClearAllPoints() rec(self).points = nil end
+    function RECORDED:SetPoint(...)
+        local r = rec(self)
+        r.points = r.points or {}
+        local a = { n = select("#", ...), ... }
+        for i, p in ipairs(r.points) do
+            if p[1] == a[1] then r.points[i] = a return end
+        end
+        table.insert(r.points, a)
+    end
+    function RECORDED:SetAllPoints(rel)
+        local r = rec(self)
+        r.points = { { n = 2, "TOPLEFT", rel }, { n = 2, "BOTTOMRIGHT", rel } }
+    end
+    function RECORDED:SetParent(p) rec(self).parent = p end
+end
+
 local function NewObject(client, kind)
     local o = { _scripts = {}, _shown = true, _text = "", _kind = kind, _checked = false, _value = 0 }
     if client then client.objects = client.objects or {}; table.insert(client.objects, o) end   -- for scenario checks
@@ -51,14 +89,24 @@ local function NewObject(client, kind)
     function methods:GetEffectiveScale() return 1 end
     function methods:GetFrameLevel() return 1 end
     function methods:GetParent() return self._parent or self end
-    function methods:CreateFontString() return NewObject(client, "FontString") end
-    function methods:CreateTexture() return NewObject(client, "Texture") end
+    function methods:CreateFontString(_, layer, template)
+        local fs = NewObject(client, "FontString")
+        if Sim.record then fs._rec = { parent = self, layer = layer, template = template } end
+        return fs
+    end
+    function methods:CreateTexture(_, layer, _, sub)
+        local tx = NewObject(client, "Texture")
+        if Sim.record then tx._rec = { parent = self, layer = layer, sublevel = sub } end
+        return tx
+    end
     function methods:Cancel() self._cancelled = true end
     return setmetatable(o, { __index = function(t, k)
         if methods[k] then return methods[k] end
         if k == "ScrollBar" or k == "editBox" or k == "EditBox" then
             local child = NewObject(client, k); child._parent = t; rawset(t, k, child); return child
         end
+        -- Record mode (Sim.record): remember layout calls for tools/replay.
+        if Sim.record and RECORDED[k] then return RECORDED[k] end
         -- Other WoW methods (Capitalized) are no-ops; plain fields are nil.
         if type(k) == "string" and k:match("^%u") then return function() end end
         return nil
@@ -179,8 +227,9 @@ function Sim.NewClient(o)
     end
     env.C_AddOns = { GetAddOnMetadata = env.GetAddOnMetadata }
     env.DEFAULT_CHAT_FRAME = { AddMessage = function(_, m) table.insert(c.prints, m) end }
-    env.CreateFrame = function(kind, name)
+    env.CreateFrame = function(kind, name, parent, template)
         local f = NewObject(c, kind)
+        if Sim.record then f._rec = { parent = parent, template = template, name = name } end
         f._shown = true
         table.insert(c.frames, f)
         if name then env[name] = f end
@@ -196,9 +245,21 @@ function Sim.NewClient(o)
     env.PlaySound = function() end
     env.SOUNDKIT = {}
     env.LOCALIZED_CLASS_NAMES_MALE = { PALADIN = "Paladin", MAGE = "Mage", WARRIOR = "Warrior", ROGUE = "Rogue" }
+    if Sim.record then
+        for k, v in pairs({ HUNTER = "Hunter", PRIEST = "Priest", SHAMAN = "Shaman", WARLOCK = "Warlock", DRUID = "Druid" }) do
+            env.LOCALIZED_CLASS_NAMES_MALE[k] = v
+        end
+    end
     env.RAID_CLASS_COLORS = setmetatable({}, { __index = function(_, k)
-        return { WrapTextInColorCode = function(_, s) return "|cff112233" .. s .. "|r" end }
+        -- Record mode: the game's class colours, so the pictures show them.
+        local hex = Sim.record and Sim.CLASS_COLORS[k] or "112233"
+        return { WrapTextInColorCode = function(_, s) return "|cff" .. hex .. s .. "|r" end }
     end })
+    if Sim.record then
+        -- A restarted game finds the addon's own images (see Media\*.lua).
+        env.JumpCounter_MediaLoaded, env.JumpCounter_Media3, env.JumpCounter_Media4 = 2, 1, 1
+        env.GameFontNormalHuge = NewObject(c, "Font")   -- the game has it; the counter's total uses it
+    end
     env.StaticPopupDialogs = {}
     env.StaticPopup_Show = function(which, a1) table.insert(c.popups, which .. ": " .. tostring(a1))
         local d = env.StaticPopupDialogs[which]
@@ -400,5 +461,8 @@ function Sim.Advance(seconds, step)
         timers = keep
     end
 end
+
+Sim.CLASS_COLORS = { WARRIOR = "c69b6d", PALADIN = "f48cba", HUNTER = "aad372", ROGUE = "fff468", PRIEST = "ffffff",
+    SHAMAN = "0070dd", MAGE = "3fc7eb", WARLOCK = "8788ee", DRUID = "ff7c0a" }
 
 return Sim
