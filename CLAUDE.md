@@ -46,6 +46,9 @@ player page to `docs\media\replay\`. It needs `tools\pylib`, Node and Microsoft 
 diagram of their frames, plus the addon messages between the clients (record mode logs them in `Sim.messages`).
 Only the addon's own `Media\` images are drawn. Spec: `docs\specs\sim-replay.md`.
 `scenario_replay` checks that record mode changes nothing.
+`build.py --ingame` instead writes a dev-only addon, `JumpsDuelReplay`, to `tools\replay\ingame\out\` (not in git, never
+shipped). It draws the duel window with the addon's own code in the real game and plays the simulator's duel (`/jdr`), so it
+can be recorded. Check it with `python -I runsim.py pylib replay/ingame/test.lua sim.lua replay/ingame/test.lua` from `tools\`.
 
 ## Release
 1. Write the change's `## [X.Y.Z] - YYYY-MM-DD` section in `CHANGELOG.md` with the change itself. The workflow

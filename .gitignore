@@ -9,3 +9,4 @@ tools/v173.lua
 # real saved variables (players' names and GUIDs), local only
 tools/live_saved.lua
 tools/saved_copy.lua
+tools/replay/ingame/out/

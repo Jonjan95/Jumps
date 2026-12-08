@@ -126,6 +126,11 @@ def capture(page_path, shots, scale):
 
 def main():
     global STORIES
+    if "--ingame" in sys.argv:     # the in-game replay dev addon (ingame.py)
+        sys.path.insert(0, HERE)
+        import ingame
+        ingame.build(run_story)
+        return
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if args:                       # only some stories: build.py duel tie
         STORIES = [s for s in STORIES if s[0] in args]
