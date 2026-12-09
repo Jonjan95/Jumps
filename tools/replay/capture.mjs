@@ -52,6 +52,7 @@ for (const s of job.shots) {
   const shot = await send("Page.captureScreenshot", { format: "png",
     clip: { x: 0, y: 0, width: size.w, height: size.h, scale: 1 } });
   writeFileSync(s.out, Buffer.from(shot.result.data, "base64"));
+  if (size.real) writeFileSync(s.out + ".json", JSON.stringify(size.real));
 }
 ws.close(); edge.kill();
 await sleep(300);

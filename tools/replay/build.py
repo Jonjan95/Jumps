@@ -110,8 +110,8 @@ def nearest(steps, at, t0=None):
     return min(range(len(steps)), key=lambda i: abs(steps[i]["t"] - want))
 
 
-def capture(page_path, shots, scale):
-    job = {"page": "file:///" + page_path.replace("\\", "/") + f"?capture=1&scale={scale}",
+def capture(page_path, shots, scale, extra=""):
+    job = {"page": "file:///" + page_path.replace("\\", "/") + f"?capture=1&scale={scale}{extra}",
            "browser": EDGE, "shots": shots}
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
         json.dump(job, f)
@@ -130,6 +130,11 @@ def main():
         sys.path.insert(0, HERE)
         import ingame
         ingame.build(run_story)
+        return
+    if "--overlay" in sys.argv:    # the duel with a window recorded in game (overlay.py)
+        sys.path.insert(0, HERE)
+        import overlay
+        overlay.build(run_story, standalone, capture, OUT, ANIM_SCALE, sys.argv[sys.argv.index("--overlay") + 1])
         return
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if args:                       # only some stories: build.py duel tie

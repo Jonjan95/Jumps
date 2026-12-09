@@ -1,9 +1,11 @@
 """The in-game replay dev addon, JumpsDuelReplay (python tools/replay/build.py --ingame).
 
-It shows the simulator's duel story in JumpCounter's own duel window inside the
-game, so the game draws it (its font, its tooltip border) for a recording.
-JumpCounter's StyleBox and BACKDROP are copied from JumpCounter.lua here, at
-build time, so the window can't drift from the real one.
+It plays the simulator's duel story inside the game, in JumpCounter's own
+windows, so the game draws them (its font, its tooltip border) for a
+recording: both players' duel windows and both on-screen counters, on a plain
+black panel, laid out like the two client cards of the replay pictures.
+JumpCounter's BACKDROP, StyleBox and CreateCounterFrame are copied from
+JumpCounter.lua at build time, so the windows can't drift from the real ones.
 Output: tools/replay/ingame/out/JumpsDuelReplay/ (not in git).
 """
 import os
@@ -14,7 +16,7 @@ import lupa.lua51 as l51
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLS = os.path.dirname(HERE)
 REPO = os.path.dirname(TOOLS)
-WHO = "Brannoc Vell"      # whose screen: the challenger in the duel story
+ROOTS = ("JumpCounterDuelFrame", "JumpCounterFrame")   # per client, in this order
 
 
 def read(p):
@@ -26,12 +28,26 @@ def lua_string(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
-def stylebox_source():
-    src = read(os.path.join(REPO, "JumpCounter.lua")).replace("\r\n", "\n")
-    start = src.index("local BACKDROP = {")
-    tail = "    return f.title\nend\n"
-    end = src.index(tail, start) + len(tail)
+def cut(src, start_text, end_text):
+    start = src.index(start_text)
+    end = src.index(end_text, start) + len(end_text)
     return src[start:end].rstrip("\n")
+
+
+def addon_source():
+    src = read(os.path.join(REPO, "JumpCounter.lua")).replace("\r\n", "\n")
+    stylebox = cut(src, "local BACKDROP = {", "    return f.title\nend\n")
+    counter = cut(src, "local function CreateCounterFrame()", "    UpdateCounter()\nend\n")
+    assert counter.count('"JumpCounterFrame"') == 1
+    counter = counter.replace('"JumpCounterFrame"', "name")
+    return stylebox, counter
+
+
+def lua_window(w):
+    shown, texts, bars = w
+    fs = ", ".join(f"{{ {str(s).lower()}, {lua_string(t)} }}" for s, t in texts)
+    bs = ", ".join(f"{{ {a}, {b}, {v} }}" for a, b, v in bars)
+    return f"{{ {str(shown).lower()}, {{ {fs} }}, {{ {bs} }} }}"
 
 
 def build(run_story):
@@ -46,42 +62,44 @@ def build(run_story):
             text = text.replace(code, tok)
         return text
 
-    t0 = st["t0"]
-    steps, notices, seen = [], [], set()
-    for step in st["steps"]:
-        sc = next(s for s in step["screens"] if s["label"] == WHO)
-        root = next((f for f in sc["frames"] if f.get("name") == "JumpCounterDuelFrame"), None)
-        row = [round(step["t"] - t0, 2), bool(root and root["shown"]), "", "", ""]
-        if row[1]:
-            kids = [f for f in sc["frames"] if f.get("parent") == root["id"] and f["kind"] == "FontString"]
+    def window(sc, name):
+        root = next((f for f in sc["frames"] if f.get("name") == name), None)
+        if not root or not root["shown"]:
+            return (False, [], [])
+        kids = sorted((f for f in sc["frames"] if f.get("parent") == root["id"]), key=lambda f: f["id"])
+        texts = [(bool(f.get("shown")), tokens(f.get("text", ""))) for f in kids if f["kind"] == "FontString"]
+        bars = [(*(f.get("MinMaxValues") or [0, 1]), f.get("value") or 0) for f in kids if f["kind"] == "StatusBar"]
+        return (True, texts, bars)
 
-            def pick(template):
-                return next((f.get("text", "") for f in kids if f.get("template") == template and f.get("shown")), "")
-            row[2:] = [tokens(pick("GameFontNormalSmall")), tokens(pick("GameFontHighlightLarge")),
-                       tokens(pick("GameFontHighlightSmall"))]
-        if not steps or steps[-1][1:] != row[1:]:
-            steps.append(row)
-        for at, text in sc["notices"]:
-            if (at, text) not in seen:
-                seen.add((at, text))
-                notices.append([round(at - t0, 2), tokens(text)])
+    t0 = st["t0"]
+    clients = [sc["label"] for sc in st["steps"][0]["screens"]]
+    steps = []
+    for step in st["steps"]:
+        wins = [window(sc, name) for sc in step["screens"] for name in ROOTS]
+        if not steps or steps[-1][1] != wins:
+            steps.append((round(step["t"] - t0, 2), wins))
 
     out = os.path.join(HERE, "ingame", "out", "JumpsDuelReplay")
     os.makedirs(out, exist_ok=True)
-    lines = ["-- Made by tools/replay/build.py --ingame from the simulator's duel story (" + WHO + "'s screen).",
+    lines = ["-- Made by tools/replay/build.py --ingame from the simulator's duel story.",
              "JumpsDuelReplayData = {",
-             f"    length = {steps[-1][0] + 4},",
-             "    steps = {  -- time (s), shown, title, score, time line"]
-    for r in steps:
-        lines.append(f"        {{ {r[0]}, {str(r[1]).lower()}, {lua_string(r[2])}, {lua_string(r[3])}, {lua_string(r[4])} }},")
-    lines += ["    },", "    notices = {  -- time (s), centre-screen message"]
-    lines += [f"        {{ {n[0]}, {lua_string(n[1])} }}," for n in notices]
+             "    clients = { " + ", ".join(lua_string(c) for c in clients) + " },",
+             f"    length = {steps[-1][0] + 2},",
+             "    -- time (s), then per client its duel window and its counter window:",
+             "    -- { shown, { {shown, text} per text, in the order the addon makes them }, { {min, max, value} per bar } }",
+             "    steps = {"]
+    for t, wins in steps:
+        lines.append(f"        {{ {t},")
+        lines += [f"            {lua_window(w)}," for w in wins]
+        lines.append("        },")
     lines += ["    },", "}", ""]
     with open(os.path.join(out, "Data.lua"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines))
-    code = read(os.path.join(HERE, "ingame", "template.lua")).replace("-- @@STYLEBOX@@", stylebox_source())
+    stylebox, counter = addon_source()
+    code = read(os.path.join(HERE, "ingame", "template.lua"))
+    code = code.replace("-- @@STYLEBOX@@", stylebox).replace("    -- @@COUNTER@@", "    " + counter.replace("\n", "\n    "))
     with open(os.path.join(out, "JumpsDuelReplay.lua"), "w", encoding="utf-8", newline="\n") as f:
         f.write(code)
     shutil.copy(os.path.join(HERE, "ingame", "JumpsDuelReplay.toc"), out)
-    print(f"in-game replay addon: {out} ({len(steps)} steps, {len(notices)} centre messages)")
+    print(f"in-game replay addon: {out} ({len(steps)} steps, {len(clients)} clients)")
     return out

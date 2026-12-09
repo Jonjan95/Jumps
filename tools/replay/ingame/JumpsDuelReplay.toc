@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: Jumps duel replay (dev)
-## Notes: Dev only, not shipped: plays a simulated Jumps duel in the addon's own duel window, for recording. /jdr
+## Notes: Dev only, not shipped: plays a simulated Jumps duel in the addon's own windows (both players), for recording. /jdr
 ## Author: Jonis
 ## Version: 1
 Data.lua

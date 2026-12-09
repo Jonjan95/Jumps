@@ -95,6 +95,9 @@ if (DATA.pool) for (const st of DATA.stories) for (const step of st.steps) for (
   sc.frames = sc.frames.map(i => typeof i === "number" ? DATA.pool[i] : i);
 const params = new URLSearchParams(location.search);
 const CAPTURE = params.get("capture") === "1";
+// capture=1&real=all: leave every client's duel and counter windows empty, for windows recorded in
+// the game client (tools/replay/overlay.py pastes them in). drawFor then also returns where they go.
+const REAL = params.get("real");
 const SCALE = Number(params.get("scale")) || (CAPTURE ? 2 : 1.6);
 
 // The game's font templates the addon uses: size (UI units) and colour.
@@ -339,7 +342,22 @@ function drawStep(story, idx) {
     const roots = sc.frames.filter(f => f.parent == null);
     const duel = roots.find(f => f.name === "JumpCounterDuelFrame");
     const counter = roots.find(f => f.name === "JumpCounterFrame");
-    if (duel) drawWindow(card, sc.frames, duel, { x: 12, y: 30 });
+    // A slot for a window recorded in the game client.
+    const slot = (root, key, x, y) => {
+      const tag = document.createElement("div");
+      tag.className = "tag";
+      Object.assign(tag.style, { left: x + "px", top: (y - 9) + "px" });
+      tag.textContent = `${root.name}  in the game client`;
+      card.appendChild(tag);
+      if (!root.shown) return;
+      const d = document.createElement("div");
+      d.className = "realwin"; d.dataset.key = key;
+      Object.assign(d.style, { position: "absolute", left: x + "px", top: y + "px", width: root.w + "px", height: root.h + "px" });
+      card.appendChild(d);
+    };
+    const real = REAL === "all" || REAL === sc.label;
+    if (duel && real) slot(duel, `${i}-duel`, 12, 30);
+    else if (duel) drawWindow(card, sc.frames, duel, { x: 12, y: 30 });
     else {
       const n = document.createElement("div");
       n.className = "tag";
@@ -348,7 +366,8 @@ function drawStep(story, idx) {
       card.appendChild(n);
     }
     if (!g.grid) {
-      if (counter) drawWindow(card, sc.frames, counter, { x: 47, y: 116 });
+      if (counter && real && REAL === "all") slot(counter, `${i}-counter`, 47, 116);
+      else if (counter) drawWindow(card, sc.frames, counter, { x: 47, y: 116 });
       // Chat and centre-screen messages: the last lines.
       const lines = [...sc.chat.map(([at, s]) => [at, "chat", s]), ...sc.notices.map(([at, s]) => [at, "centre", s])]
         .sort((a, b) => a[0] - b[0]).slice(-4);
@@ -412,7 +431,8 @@ function drawStep(story, idx) {
   stage.appendChild(log);
 
   const label = document.createElement("div");
-  label.className = "label"; label.textContent = "Simulator replay";
+  label.className = "label";
+  label.textContent = REAL ? "Simulated duel · windows recorded in the game client" : "Simulator replay";
   stage.appendChild(label);
   return g;
 }
@@ -451,7 +471,12 @@ if (CAPTURE) {
   window.drawFor = (id, i) => {
     const s = DATA.stories.find(x => x.id === id);
     const g = drawStep(s, Math.min(i, s.steps.length - 1));
-    return { w: Math.ceil(g.w * SCALE), h: Math.ceil(g.h * SCALE) };
+    const real = {};
+    for (const d of document.querySelectorAll(".realwin")) {
+      const r = d.getBoundingClientRect();
+      real[d.dataset.key] = [r.left, r.top, r.width, r.height];
+    }
+    return { w: Math.ceil(g.w * SCALE), h: Math.ceil(g.h * SCALE), real: REAL ? real : undefined };
   };
   document.title = "ready";
 } else {

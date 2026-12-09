@@ -20,9 +20,9 @@ It works by itself from the moment you install it. Everyone in your guild or on 
 - **The crown:** whoever jumps the most this hour holds it. A new race every hour.
 - **Your own numbers:** jumps per day over the last week, records, deaths, and more on the Overview tab.
 
-![A jump duel window counting down a 30-second jump-off that ends 28 - 29](docs/media/replay/duel-ingame.gif)
+![A jump duel between two players: each one's duel window and jump counter, and the messages the addon sends between them, in a 30-second jump-off that ends 28 - 29](docs/media/replay/duel-real.gif)
 
-*A jump duel. This is a simulation: the duel was played in the addon's test simulator and replayed in the game client's own duel window.*
+*A jump duel, simulated: the duel was played in the addon's test simulator and replayed in the game client, in Jumps' own windows. Around them, the messages the two players' addons send each other.*
 
 ## How to use it
 
